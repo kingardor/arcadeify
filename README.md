@@ -1,6 +1,6 @@
 # arcadeify
 
-A Claude skill that turns a website into one loud, fully committed world. A portfolio becomes
+An agent skill for Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Cursor and Copilot that turns a website into one loud, fully committed world. A portfolio becomes
 a fighting game. A product page becomes a limited-edition collectible in its box. Every section
 becomes something that world already has: the career is an arcade ladder, skills are a move
 list with frame data, projects are a character select, contact is a CONTINUE? screen.
@@ -141,4 +141,4 @@ question before it builds. Give it real facts: it won't invent numbers.
 ## Licence
 
 MIT © Akash James. Use it, fork it, make loud websites. The skill copies genre conventions
-only, and tells Claude never to copy a franchise's or brand's logos, characters or layouts.
+only, and tells the agent never to copy a franchise's or brand's logos, characters or layouts.
