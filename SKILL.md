@@ -22,6 +22,10 @@ Two finished examples define the bar. Read the one closest to the request before
   A garage wall at night; premium designer-toy packaging; chrome toy logos; blister
   bubbles with glare; physical, springy, weighty motion.
 
+`examples/` holds three briefs this skill produced for non-tech-portfolio subjects (a
+drone engineer who plays chess, a synth app, a ramen bar). Skim one `BRIEF.md` to see the
+expected depth, especially the "Rejected worlds" table, but never reuse their worlds.
+
 Always also read `references/craft.md` (rendering, performance and accessibility rules learnt
 the hard way on real phones) before writing CSS. `references/brief-template.md` is the
 format for the design brief.

@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Plonk, the pocket synthesizer · Small Hours Mail Order</title>
+<meta name="description" content="Plonk, a pocket synthesizer for iPhone and iPad by Small Hours. £6.99, no subscription. Out 14 February 2027.">
+<meta name="theme-color" content="#120F16">
+<style>
+.pk-body{margin:0;background:#120F16;-webkit-text-size-adjust:100%}
+.pk-root{
+  --pk-desk:#120F16;--pk-paper:#F7F1E3;--pk-paper2:#EFE5CF;--pk-ink:#16121B;
+  --pk-flash:#FFD21F;--pk-felt:#E3122F;--pk-plastic:#FF7417;
+  --pk-red:#F2283C;--pk-yel:#FFD21F;--pk-blu:#2F6BFF;--pk-grn:#1FBF5B;
+  --pk-display:"Avenir Next Condensed","Futura","Arial Narrow",Impact,sans-serif;
+  --pk-toyfont:"Arial Rounded MT Bold","Arial Rounded MT","Nunito","Trebuchet MS","Arial Black",sans-serif;
+  --pk-marker:"Marker Felt","Segoe Print","Bradley Hand","Chalkboard SE",cursive;
+  --pk-hand:"Bradley Hand","Noteworthy","Segoe Script",cursive;
+  --pk-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --pk-sans:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --pk-spring:cubic-bezier(.34,1.56,.64,1);
+  --pk-pad:clamp(16px,4vw,60px);
+  --pk-tabgap:64px;
+  display:block;font-family:var(--pk-sans);color:var(--pk-ink);background:var(--pk-desk);
+  overflow-x:clip;padding:18px 0 0;
+}
+.pk-root *,.pk-root *::before,.pk-root *::after{box-sizing:border-box}
+.pk-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* focus: ink ring on paper and plastic, flash-yellow ring on the dark and coloured grounds */
+.pk-root :focus-visible{outline:4px solid var(--pk-ink);outline-offset:3px;border-radius:4px}
+.pk-cover-row :focus-visible,.pk-order-copy :focus-visible,.pk-back :focus-visible{outline-color:var(--pk-flash)}
+:where(.pk-root) a{color:inherit}
+
+/* ---------- page furniture ---------- */
+.pk-page{
+  position:relative;isolation:isolate;max-width:1680px;margin:0 auto 18px;
+  background:var(--pk-paper);padding:0 calc(var(--pk-pad) + var(--pk-tabgap)) var(--pk-pad) var(--pk-pad);
+  overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.06),0 24px 50px rgba(0,0,0,.55);
+}
+.pk-page::after{ /* crop marks */
+  content:"";position:absolute;inset:8px;pointer-events:none;z-index:5;opacity:.7;
+  --c:var(--pk-cropc,var(--pk-ink));
+  background:
+    linear-gradient(var(--c),var(--c)) 0 10px/16px 1px no-repeat,
+    linear-gradient(var(--c),var(--c)) 10px 0/1px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 10px/16px 1px no-repeat,
+    linear-gradient(var(--c),var(--c)) calc(100% - 10px) 0/1px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 calc(100% - 10px)/16px 1px no-repeat,
+    linear-gradient(var(--c),var(--c)) 10px 100%/1px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% calc(100% - 10px)/16px 1px no-repeat,
+    linear-gradient(var(--c),var(--c)) calc(100% - 10px) 100%/1px 16px no-repeat;
+}
+.pk-folio{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:22px 0 12px;border-bottom:3px solid currentColor;
+  font:700 11px/1.2 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;
+}
+.pk-folio-chip{background:var(--pk-tab);color:var(--pk-tabink);padding:6px 10px 5px;box-shadow:3px 3px 0 var(--pk-ink)}
+.pk-folio-r{display:flex;align-items:center;gap:10px}
+.pk-cmyk{display:inline-flex;gap:3px}
+.pk-cmyk i{width:9px;height:9px;display:block}
+.pk-cmyk i:nth-child(1){background:#00A3E0}.pk-cmyk i:nth-child(2){background:#E4007C}
+.pk-cmyk i:nth-child(3){background:#FFE600}.pk-cmyk i:nth-child(4){background:#16121B;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.pk-disp{font-family:var(--pk-display);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.012em;line-height:.88;font-stretch:condensed}
+.pk-h2{font-size:clamp(46px,7.2vw,118px);margin:0}
+.pk-mono{font-family:var(--pk-mono)}
+.pk-sweep{ /* photo sweep: one per page, in the page's tab colour */
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    linear-gradient(180deg,transparent 52%,rgba(255,255,255,.10) 64%,rgba(0,0,0,.14) 100%),
+    radial-gradient(75% 65% at 55% 48%,color-mix(in srgb,var(--pk-tab) 72%,#fff) 0%,var(--pk-tab) 48%,color-mix(in srgb,var(--pk-tab) 70%,#000) 100%);
+}
+.pk-sweep::before{ /* halftone print layer, plain translucent, no blend */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(22,18,27,.26) .9px,transparent 1.5px) 0 0/6px 6px;
+  -webkit-mask-image:radial-gradient(80% 75% at 55% 45%,transparent 30%,#000 95%);mask-image:radial-gradient(80% 75% at 55% 45%,transparent 30%,#000 95%);
+}
+html.is-lite .pk-sweep::before{display:none}
+
+/* ---------- bursts, rosettes, stamps ---------- */
+.pk-burst{position:absolute;display:grid;place-items:center;text-align:center;color:var(--pk-ink);aspect-ratio:1}
+.pk-burst>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+.pk-burst polygon{fill:var(--pk-flash);stroke:var(--pk-ink);stroke-width:4;stroke-linejoin:round}
+.pk-burst-in{position:relative;display:grid;gap:.15em;line-height:1;transform:rotate(-2deg)}
+.pk-stamp{transform:rotate(var(--rot,0deg))}
+html.pk-js:not(.pk-shot) .pk-stamp:not(.is-in){opacity:0}
+html.pk-js:not(.pk-shot) .pk-stamp.is-in{animation:pk-stamp .26s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes pk-stamp{
+  0%{opacity:0;transform:rotate(calc(var(--rot,0deg) + 5deg)) scale(1.3)}
+  70%{opacity:1;transform:rotate(calc(var(--rot,0deg) - 1deg)) scale(.97)}
+  100%{opacity:1;transform:rotate(var(--rot,0deg)) scale(1)}
+}
+.pk-rosette{position:relative;display:grid;place-items:center;aspect-ratio:1;text-align:center;color:var(--pk-ink)}
+.pk-rosette>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+.pk-ros-edge{fill:var(--pk-paper);stroke:var(--pk-ink);stroke-width:2.5}
+.pk-ros-ring{fill:none;stroke:var(--pk-ink);stroke-width:1.2}
+.pk-ros-text{font:700 9.5px var(--pk-mono);letter-spacing:.1em;fill:var(--pk-ink)}
+
+/* ---------- the toy (drawn in CSS, sized in container units) ---------- */
+.pk-toy{container-type:inline-size;position:relative;width:100%;aspect-ratio:1.6/1}
+.pk-toy-shell{
+  position:absolute;inset:0;border-radius:13cqw;
+  background:
+    linear-gradient(168deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 20%),
+    linear-gradient(180deg,rgba(255,156,84,.9),rgba(255,116,23,.9) 48%,rgba(222,78,0,.95));
+  box-shadow:
+    inset 0 0 0 .55cqw rgba(255,222,186,.6),
+    inset 0 -2.4cqw 2.4cqw rgba(130,36,0,.35),
+    0 1.7cqw 0 #C84A00,0 2.6cqw 0 #702600,0 3.3cqw 0 var(--pk-ink);
+}
+.pk-toy-pcb{position:absolute;inset:5cqw 6cqw;width:calc(100% - 12cqw);height:calc(100% - 10cqw);opacity:.34;pointer-events:none}
+.pk-toy-pcb path,.pk-toy-pcb polyline{fill:none;stroke:#6B1E00;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.pk-toy-pcb circle{fill:#FFE6A0;stroke:#6B1E00;stroke-width:.8}
+.pk-toy-pcb rect{fill:#5A1800;opacity:.85}
+.pk-toy-gloss{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(112deg,transparent 16%,rgba(255,255,255,.34) 21%,rgba(255,255,255,.06) 27%,transparent 31%,transparent 70%,rgba(255,255,255,.12) 74%,transparent 78%)}
+.pk-toy-port{position:absolute;left:-1.3cqw;top:21cqw;width:2.4cqw;height:9cqw;border-radius:.8cqw;background:var(--pk-ink);box-shadow:inset .4cqw 0 0 #3a2f45}
+.pk-toy-leds{position:absolute;top:4.6cqw;left:29cqw;width:44cqw;display:flex;justify-content:space-between}
+.pk-toy-leds i,.pk-seq-led{display:block;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#5C1A00;box-shadow:inset 0 .3cqw .4cqw rgba(0,0,0,.5)}
+.pk-toy-leds i.is-on{background:radial-gradient(circle at 40% 35%,#FFF7D6,#FF5A2A 60%,#C81E00);box-shadow:0 0 1.6cqw #FF3B1F}
+.pk-toy-knob{position:absolute;top:2.6cqw;right:6.5cqw;width:9.5cqw;height:9.5cqw;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#4A3F55,#16121B 62%),var(--pk-ink);
+  box-shadow:0 .8cqw 0 #702600,0 1.1cqw 0 var(--pk-ink),inset 0 0 0 .5cqw rgba(255,255,255,.08);
+  transform:rotate(var(--knob,-40deg));transition:transform .22s var(--pk-spring)}
+.pk-toy-knob::after{content:"";position:absolute;left:calc(50% - .45cqw);top:.9cqw;width:.9cqw;height:3cqw;border-radius:.5cqw;background:var(--pk-paper)}
+.pk-toy-lcd{position:absolute;left:7cqw;top:11.5cqw;width:38cqw;height:21cqw;padding:1.5cqw;border-radius:2.6cqw;background:var(--pk-ink);box-shadow:0 .5cqw 0 #702600}
+.pk-lcd-screen{width:100%;height:100%;border-radius:1.2cqw;padding:1.3cqw 1.8cqw;color:#1E2A0C;
+  background:linear-gradient(180deg,#D7EE93,#B9D86C);box-shadow:inset 0 .5cqw .8cqw rgba(0,0,0,.28);
+  display:grid;grid-template-rows:auto 1fr auto;font-family:var(--pk-mono)}
+.pk-lcd-big{font:900 5cqw/1 var(--pk-mono);letter-spacing:.05em}
+.pk-lcd-wave{width:100%;height:100%;min-height:0}
+.pk-lcd-wave path{fill:none;stroke:#1E2A0C;stroke-width:2.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pk-lcd-msg{font:700 2.05cqw/1.1 var(--pk-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.pk-toy-grille{position:absolute;left:7cqw;top:37.5cqw;width:38cqw;height:15cqw;border-radius:3cqw;
+  background:radial-gradient(circle,rgba(22,18,27,.88) 0 .62cqw,transparent .72cqw) .6cqw .6cqw/2.5cqw 2.5cqw;opacity:.9}
+.pk-toy-pads{position:absolute;left:51cqw;top:15.5cqw;display:grid;grid-template-columns:repeat(2,17.5cqw);gap:3.2cqw}
+.pk-pad{
+  appearance:none;border:0;padding:0;margin:0;width:17.5cqw;height:17.5cqw;border-radius:50%;cursor:pointer;position:relative;
+  font:800 3.6cqw/1 var(--pk-mono);color:var(--t,var(--pk-ink));touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 45%,#fff) 0 10%,var(--c) 46%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  box-shadow:0 1.5cqw 0 color-mix(in srgb,var(--c) 52%,#000),0 2.2cqw 0 rgba(22,18,27,.8),inset 0 -.9cqw 1.2cqw rgba(0,0,0,.22),inset 0 .5cqw .6cqw rgba(255,255,255,.5);
+  transition:transform .22s var(--pk-spring),box-shadow .22s var(--pk-spring);
+}
+.pk-pad.is-hit{transform:translateY(1.3cqw);transition-duration:.08s;transition-timing-function:ease-out;
+  box-shadow:0 .2cqw 0 color-mix(in srgb,var(--c) 52%,#000),0 .9cqw 0 rgba(22,18,27,.8),inset 0 -.4cqw .8cqw rgba(0,0,0,.25),inset 0 .5cqw .6cqw rgba(255,255,255,.5)}
+.pk-pad span{position:relative;top:-.2cqw}
+.pk-toy-brand{position:absolute;right:9cqw;bottom:3.4cqw;font:800 1.75cqw/1 var(--pk-mono);letter-spacing:.2em;color:rgba(70,20,0,.78);white-space:nowrap}
+.pk-toy-strap{position:absolute;left:-10.5cqw;top:6cqw;width:13cqw;height:27cqw;overflow:visible;pointer-events:none}
+.pk-toy-strap path{fill:none;stroke-linecap:round}
+.pk-floor{position:absolute;left:4%;right:4%;bottom:-11%;height:18%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(10,4,28,.62),rgba(10,4,28,.25) 55%,transparent);pointer-events:none}
+.pk-mark{position:absolute;z-index:3;width:5.4cqw;height:5.4cqw;margin:-2.7cqw 0 0 -2.7cqw;border-radius:50%;display:grid;place-items:center;
+  background:var(--pk-paper);color:var(--pk-ink);font:900 3.2cqw/1 var(--pk-display);font-style:italic;box-shadow:0 0 0 .45cqw var(--pk-ink);transition:transform .2s var(--pk-spring),background .2s}
+.pk-mark.is-hot{transform:scale(1.3);background:var(--pk-flash)}
+
+/* ---------- cover ---------- */
+.pk-cover{--pk-tab:#5A2FD6;--pk-tabink:#fff;--pk-cropc:#F7F1E3;color:var(--pk-paper);min-height:min(100dvh,1100px);display:flex;flex-direction:column;padding-bottom:22px}
+.pk-cover.pk-sweep{position:relative}
+.pk-mast{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;gap:0;margin-top:22px;border:3px solid var(--pk-ink);background:var(--pk-paper);color:var(--pk-ink);box-shadow:6px 6px 0 var(--pk-ink)}
+.pk-mast-name{background:var(--pk-ink);color:var(--pk-paper);padding:8px 16px 6px;font-size:clamp(20px,2.3vw,34px);line-height:.86}
+.pk-mast-name b{display:block;color:var(--pk-flash)}
+.pk-mast-mid,.pk-mast-r{display:flex;align-items:center;padding:0 16px;font:700 clamp(10px,.95vw,13px)/1.3 var(--pk-mono);letter-spacing:.14em;text-transform:uppercase}
+.pk-mast-mid{gap:14px;border-right:3px solid var(--pk-ink)}
+.pk-mast-mid strong{font:900 italic clamp(20px,2.1vw,30px)/1 var(--pk-display);letter-spacing:0}
+.pk-cover-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(18px,3vh,40px) 0 0}
+.pk-cover-copy{position:relative;z-index:2}
+.pk-kicker{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-size:clamp(22px,2.4vw,38px)}
+.pk-new{display:inline-block;background:var(--pk-flash);color:var(--pk-ink);padding:.12em .38em .02em;box-shadow:4px 4px 0 var(--pk-ink);--rot:-6deg}
+.pk-logo{margin:0 0 0 -.04em;font:400 clamp(84px,11.6vw,196px)/.86 var(--pk-toyfont);letter-spacing:-.045em;white-space:nowrap}
+.pk-logo-word{display:inline-flex;padding:0 .14em .16em 0}
+.pk-logo-word span{position:relative;z-index:0;display:inline-block;color:var(--pk-flash);
+  text-shadow:-.018em -.03em 0 #FFF4B0;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
+.pk-logo-word span::before{content:attr(data-l);position:absolute;left:0;top:0;z-index:-1;color:var(--pk-ink);-webkit-text-stroke:.16em var(--pk-ink);
+  text-shadow:.025em .03em 0 var(--pk-ink),.05em .06em 0 var(--pk-ink),.075em .09em 0 var(--pk-ink),.1em .12em 0 var(--pk-ink),.125em .15em 0 var(--pk-ink)}
+.pk-plate{background:var(--pk-paper);color:var(--pk-ink);border:3px solid var(--pk-ink);box-shadow:6px 6px 0 var(--pk-ink)}
+.pk-cover-sub{margin:clamp(10px,2vh,22px) 0 0;max-width:30em;padding:14px 18px;font:600 clamp(15px,1.25vw,19px)/1.42 var(--pk-sans)}
+.pk-cover-sub b{font-weight:800}
+.pk-cover-row{display:flex;align-items:center;gap:22px;margin-top:clamp(14px,2.4vh,26px);flex-wrap:wrap}
+.pk-soundbox{display:flex;align-items:center;gap:14px}
+.pk-hint{margin:0;font:700 12px/1.35 var(--pk-mono);letter-spacing:.08em;text-transform:uppercase;max-width:15em}
+.pk-switch{appearance:none;border:3px solid var(--pk-ink);background:var(--pk-paper);color:var(--pk-ink);border-radius:999px;
+  display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--pk-ink);min-height:48px;
+  font:900 italic 20px/1 var(--pk-display);text-transform:uppercase;letter-spacing:.02em}
+.pk-switch-track{position:relative;display:grid;grid-template-columns:1fr 1fr;width:92px;height:34px;border-radius:999px;background:var(--pk-ink);
+  font:800 11px/34px var(--pk-mono);color:#8F8799;text-align:center;letter-spacing:.08em;overflow:hidden}
+.pk-switch-knob{position:absolute;top:3px;left:3px;width:43px;height:28px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF,#D9D2C4);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .22s var(--pk-spring);display:grid;place-items:center;color:var(--pk-ink)}
+.pk-switch[aria-checked="true"] .pk-switch-knob{transform:translateX(43px);background:linear-gradient(180deg,#9CF5B5,var(--pk-grn))}
+.pk-switch-knob::before{content:"OFF"}
+.pk-switch[aria-checked="true"] .pk-switch-knob::before{content:"ON"}
+.pk-cover-stage{position:relative;transform:rotate(-6deg);margin:clamp(30px,6vh,70px) clamp(-30px,-1vw,0px) clamp(60px,12vh,130px) clamp(20px,2vw,40px)}
+.pk-cover-stage .pk-toy{z-index:1}
+.pk-burst--price{z-index:3;top:-27%;right:-10%;width:clamp(150px,15vw,238px);--rot:14deg;font-family:var(--pk-display)}
+.pk-burst--price b{display:block;font:900 italic clamp(42px,4.6vw,74px)/.9 var(--pk-display);letter-spacing:-.02em}
+.pk-burst--price small{display:block;font:800 clamp(10px,.85vw,13px)/1.15 var(--pk-mono);letter-spacing:.06em;text-transform:uppercase}
+.pk-tag{position:absolute;z-index:3;left:-12%;bottom:-40%;width:clamp(150px,13vw,206px);--rot:-9deg;transform-origin:85% 12%}
+.pk-tag-card{position:relative;background:var(--pk-paper);color:var(--pk-ink);padding:16px 14px 14px 34px;border:3px solid var(--pk-ink);
+  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);box-shadow:none}
+.pk-tag-card::before{content:"";position:absolute;left:16px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;border:3px solid var(--pk-ink);background:var(--pk-tab)}
+.pk-tag-wrap{filter:drop-shadow(5px 5px 0 var(--pk-ink))}
+html.is-lite .pk-tag-wrap{filter:none}
+.pk-tag-k{font:800 10px/1.2 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;display:block}
+.pk-tag-d{display:block;font:900 italic clamp(30px,2.7vw,44px)/.88 var(--pk-display);text-transform:uppercase;margin:4px 0}
+.pk-tag-h{font:400 clamp(15px,1.2vw,18px)/1.1 var(--pk-hand)}
+.pk-rosette--cover{position:absolute;right:-4%;bottom:-36%;width:clamp(132px,11.5vw,176px);--rot:-8deg;z-index:3}
+.pk-rosette--cover .pk-ros-in{padding:0 22%}
+.pk-ros-q{display:block;font:900 italic clamp(19px,1.7vw,26px)/.9 var(--pk-display);text-transform:uppercase}
+.pk-ros-s{display:block;font:700 9px/1.2 var(--pk-mono);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.pk-fine{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:2px solid rgba(247,241,227,.5);
+  font:600 11px/1.4 var(--pk-mono);letter-spacing:.06em;text-transform:uppercase}
+.pk-fine p{margin:0}
+
+/* ---------- spread ---------- */
+.pk-spread{--pk-tab:#B4EE2E;--pk-tabink:#16121B}
+.pk-spread-head{display:grid;grid-template-columns:1fr auto;gap:10px 40px;align-items:end;padding:clamp(26px,4vw,54px) 0 clamp(18px,2.4vw,30px)}
+.pk-spread-head sup{font-size:.42em;vertical-align:top;position:relative;top:.1em;font-style:normal}
+.pk-spread-note{grid-column:1;margin:0;max-width:44em;font:500 clamp(16px,1.3vw,19px)/1.45 var(--pk-sans)}
+.pk-spread-note sup{font-size:.8em;top:0}
+.pk-tally{grid-column:2;grid-row:1/span 2;align-self:end;margin:0;padding:12px 16px;border:3px solid var(--pk-ink);font:800 13px/1.2 var(--pk-mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;min-width:12em}
+.pk-tally b{display:block;font:400 54px/1 var(--pk-marker);color:var(--pk-felt);letter-spacing:0}
+.pk-spread-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.5vw,40px);align-items:center;padding-bottom:10px}
+.pk-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.pk-leaders line{stroke:var(--pk-ink);stroke-width:2;transition:stroke-width .15s}
+.pk-leaders circle{fill:var(--pk-ink)}
+.pk-leaders .is-hot{stroke-width:4.5}
+.pk-calls{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2.2vw,30px);position:relative;z-index:3}
+.pk-call{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.pk-call-letter{grid-column:1;grid-row:1}
+.pk-circ,.pk-call-joke{grid-column:2}
+.pk-calls--l .pk-call{grid-template-columns:1fr auto}
+.pk-calls--l .pk-call-letter{grid-column:2}
+.pk-calls--l .pk-circ,.pk-calls--l .pk-call-joke{grid-column:1;justify-self:end;text-align:right}
+.pk-calls--l .pk-circ{justify-items:end}
+.pk-calls--l .pk-call-joke{padding:0 10px 0 0}
+.pk-call-letter{grid-row:1;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pk-ink);color:var(--pk-paper);
+  font:900 italic 24px/1 var(--pk-display);margin-top:6px}
+.pk-circ{position:relative;appearance:none;background:none;border:0;padding:4px 10px 8px;margin:0;text-align:left;cursor:pointer;color:var(--pk-ink);
+  display:grid;justify-items:start;font:inherit;border-radius:6px}
+.pk-call-num{font:900 italic clamp(58px,5.4vw,92px)/.84 var(--pk-display);letter-spacing:-.02em}
+.pk-call-num small{font-size:.48em;letter-spacing:0}
+.pk-call-name{font:900 italic clamp(20px,1.7vw,27px)/.95 var(--pk-display);text-transform:uppercase}
+.pk-call-hint{margin-top:8px;font:800 10px/1 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;padding:5px 7px 4px;border:2px dashed var(--pk-ink)}
+.pk-circ[aria-pressed="true"] .pk-call-hint{border-style:solid;background:var(--pk-ink);color:var(--pk-paper)}
+.pk-call-joke{grid-row:2;margin:0;font:500 clamp(14px,1.05vw,16px)/1.45 var(--pk-sans);max-width:22em;padding-left:10px}
+.pk-ring{position:absolute;left:-8%;top:-14%;width:116%;height:96%;overflow:visible;pointer-events:none}
+.pk-ring path{fill:none;stroke:var(--pk-felt);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .3s ease-in,opacity 0s .3s}
+.pk-circ[aria-pressed="true"] .pk-ring path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .45s cubic-bezier(.3,.6,.25,1),opacity 0s}
+.pk-want{position:absolute;right:-6px;top:-26px;font:400 25px/1 var(--pk-marker);color:var(--pk-felt);opacity:0;transform:rotate(-12deg) scale(.6);
+  transition:opacity .15s,transform .25s var(--pk-spring);white-space:nowrap;pointer-events:none}
+.pk-calls--l .pk-want{right:auto;left:-14px}
+.pk-circ[aria-pressed="true"] .pk-want{opacity:1;transform:rotate(-12deg) scale(1);transition-delay:.38s}
+.pk-spread-photo{position:relative;aspect-ratio:1.18/1;border:3px solid var(--pk-ink);box-shadow:8px 8px 0 var(--pk-ink);display:grid;place-items:center;padding:9% 8% 13% 13%}
+.pk-spread-photo .pk-toy-wrap{position:relative;width:100%;transform:rotate(-4deg)}
+.pk-photo-cap{position:absolute;left:12px;bottom:10px;right:12px;display:flex;justify-content:space-between;font:800 10px/1.2 var(--pk-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pk-ink)}
+
+/* ---------- try me ---------- */
+.pk-tryme{--pk-tab:#12B5A5;--pk-tabink:#16121B}
+.pk-try-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,60px);align-items:center;padding:clamp(26px,4vw,54px) 0 clamp(20px,3vw,40px)}
+.pk-try-burst{position:relative;width:clamp(150px,17vw,250px);--rot:-10deg}
+.pk-try-burst b{font:900 italic clamp(40px,4.6vw,72px)/.84 var(--pk-display);text-transform:uppercase;display:block}
+.pk-try-burst small{display:block;font:800 11px/1.2 var(--pk-mono);letter-spacing:.12em;text-transform:uppercase}
+.pk-try-copy p{margin:14px 0 0;max-width:40em;font:500 clamp(16px,1.3vw,19px)/1.45 var(--pk-sans)}
+.pk-try-stage{padding:clamp(22px,3.4vw,50px)}
+.pk-slab{container-type:inline-size;position:relative;border-radius:clamp(22px,3.6vw,54px);padding:clamp(16px,2.6vw,36px);
+  background:
+    linear-gradient(170deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 18%),
+    linear-gradient(180deg,rgba(255,156,84,.94),rgba(255,116,23,.94) 50%,rgba(222,78,0,.97));
+  box-shadow:inset 0 0 0 4px rgba(255,222,186,.6),inset 0 -16px 24px rgba(130,36,0,.3),0 12px 0 #C84A00,0 20px 0 #702600,0 26px 0 var(--pk-ink),0 50px 60px rgba(4,40,36,.45)}
+.pk-slab-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(14px,2vw,26px)}
+.pk-slab-lcd{flex:1 1 260px;max-width:460px;background:var(--pk-ink);border-radius:14px;padding:8px;box-shadow:0 4px 0 #702600}
+.pk-slab-lcd .pk-lcd-screen{border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.pk-slab-lcd .pk-lcd-big{font-size:22px}
+.pk-slab-lcd .pk-lcd-msg{font-size:13px}
+.pk-slab-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pk-key{appearance:none;border:3px solid var(--pk-ink);border-radius:14px;min-height:50px;padding:0 18px;cursor:pointer;
+  font:900 italic 22px/1 var(--pk-display);text-transform:uppercase;letter-spacing:.02em;color:var(--pk-ink);background:var(--pk-paper);
+  box-shadow:0 6px 0 var(--pk-ink);transition:transform .22s var(--pk-spring),box-shadow .22s var(--pk-spring);touch-action:manipulation}
+.pk-key:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pk-ink);transition-duration:.08s}
+.pk-key--play{background:var(--pk-grn);min-width:118px}
+.pk-key--play[aria-pressed="true"]{background:var(--pk-red);color:#fff}
+.pk-key svg{width:.8em;height:.8em;margin-right:8px;vertical-align:-.06em}
+.pk-seq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.2cqw,30px)}
+.pk-bank{display:grid;grid-template-columns:clamp(30px,4cqw,54px) repeat(8,minmax(0,1fr));gap:clamp(4px,.7cqw,9px);align-items:center;
+  background:rgba(90,24,0,.22);border-radius:clamp(12px,1.8cqw,22px);padding:clamp(8px,1.2cqw,16px)}
+.pk-bank-k{grid-column:1/-1;font:800 11px/1 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(50,14,0,.9);display:flex;justify-content:space-between}
+.pk-seq-led{justify-self:center;width:clamp(8px,1cqw,13px);height:clamp(8px,1cqw,13px)}
+.pk-seq-led.is-on{background:radial-gradient(circle at 40% 35%,#FFF7D6,#FF5A2A 60%,#C81E00);box-shadow:0 0 10px #FF3B1F}
+.pk-row-k{display:grid;place-items:center;height:100%;border-radius:8px;font:800 clamp(9px,1cqw,12px)/1 var(--pk-mono);color:var(--t,var(--pk-ink));background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pk-step{appearance:none;border:0;padding:0;margin:0;aspect-ratio:1;width:100%;min-height:36px;border-radius:22%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(40,12,0,.55),rgba(22,6,0,.62));box-shadow:inset 0 3px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,220,190,.4);
+  transition:transform .2s var(--pk-spring),background-color .1s}
+.pk-step:nth-of-type(4n+1),.pk-step:nth-of-type(4n+2),.pk-step:nth-of-type(4n+3),.pk-step:nth-of-type(4n+4){}
+.pk-step.is-q2{background:linear-gradient(180deg,rgba(40,12,0,.4),rgba(22,6,0,.48))}
+.pk-step[aria-pressed="true"]{
+  background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--c) 45%,#fff) 0 12%,var(--c) 52%,color-mix(in srgb,var(--c) 72%,#000));
+  box-shadow:0 4px 0 color-mix(in srgb,var(--c) 50%,#000),0 6px 0 rgba(22,18,27,.6),inset 0 2px 2px rgba(255,255,255,.5);transform:translateY(-3px)}
+.pk-step.is-head{outline:3px solid var(--pk-paper);outline-offset:1px}
+.pk-step.is-head[aria-pressed="true"]{transform:translateY(1px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 50%,#000),inset 0 2px 2px rgba(255,255,255,.5)}
+.pk-step:focus-visible{outline:4px solid var(--pk-ink);outline-offset:2px}
+.pk-slab-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(14px,2vw,24px);font:800 clamp(10px,1.1cqw,13px)/1.3 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(60,16,0,.85)}
+.pk-try-note{margin:clamp(30px,4vw,48px) 0 0;display:flex;gap:16px;align-items:flex-start;max-width:56em;font:500 15px/1.45 var(--pk-sans)}
+.pk-try-note b{flex:none;font:800 11px/1 var(--pk-mono);letter-spacing:.14em;padding:6px 8px 5px;background:var(--pk-ink);color:var(--pk-paper)}
+
+/* ---------- workshop ---------- */
+.pk-workshop{--pk-tab:#FF4F9E;--pk-tabink:#16121B}
+.pk-ws-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);padding:clamp(26px,4vw,54px) 0 clamp(26px,4vw,50px);align-items:stretch}
+.pk-ws-kick{display:inline-block;margin:0 0 18px;padding:6px 10px 5px;background:var(--pk-ink);color:var(--pk-paper);font:800 12px/1.2 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase}
+.pk-ws-body{margin:20px 0 0;max-width:30em;font:500 clamp(17px,1.45vw,21px)/1.5 var(--pk-sans)}
+.pk-ws-body:first-of-type::first-letter{float:left;font:900 italic 4.1em/.78 var(--pk-display);margin:.06em .1em 0 0}
+.pk-ws-photo{position:relative;min-height:440px;border:3px solid var(--pk-ink);box-shadow:8px 8px 0 var(--pk-ink);display:grid;place-items:center}
+.pk-rosette--big{width:min(78%,380px);--rot:-6deg}
+.pk-rosette--big .pk-ros-q{font-size:clamp(34px,3.7vw,60px);line-height:.84}
+.pk-rosette--big .pk-ros-in{padding:0 20%}
+.pk-rosette--big .pk-ros-s{font-size:12px;margin-top:10px}
+.pk-rosette--big .pk-ros-text{font-size:9px}
+.pk-qc{position:absolute;right:4%;top:7%;width:236px;--rot:7deg;background:var(--pk-paper);border:3px solid var(--pk-ink);padding:10px 12px;box-shadow:5px 5px 0 var(--pk-ink);
+  font:800 11px/1.3 var(--pk-mono);letter-spacing:.1em;text-transform:uppercase}
+.pk-qc b{display:block;font:900 italic 26px/.9 var(--pk-display);letter-spacing:0;margin-bottom:6px}
+.pk-qc-boxes{display:flex;gap:8px;margin-top:8px}
+.pk-qc-boxes i{width:26px;height:26px;border:2px solid var(--pk-ink);display:grid;place-items:center}
+.pk-qc-boxes svg{width:20px;height:20px}
+.pk-qc-boxes path{fill:none;stroke:var(--pk-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pk-jam{position:absolute;left:4%;bottom:5%;width:clamp(120px,11vw,160px);--rot:-12deg}
+.pk-jam b{display:block;font:900 italic clamp(22px,2vw,30px)/.88 var(--pk-display);text-transform:uppercase}
+.pk-jam small{display:block;font:800 10px/1.15 var(--pk-mono);letter-spacing:.1em;text-transform:uppercase}
+.pk-promise{position:relative;border:3px solid var(--pk-ink);padding:10px;background:var(--pk-paper2)}
+.pk-promise-in{border:2px solid var(--pk-ink);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,3vw,50px);align-items:center;
+  background:repeating-radial-gradient(circle at 50% 120%,transparent 0 10px,rgba(22,18,27,.05) 10px 11px)}
+.pk-promise-seal{width:clamp(96px,9vw,130px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--pk-ink);color:var(--pk-paper);
+  box-shadow:0 0 0 5px var(--pk-paper2),0 0 0 8px var(--pk-ink)}
+.pk-promise-seal b{display:block;font:900 italic clamp(26px,2.5vw,36px)/.9 var(--pk-display)}
+.pk-promise-seal small{display:block;font:800 10px/1 var(--pk-mono);letter-spacing:.2em}
+.pk-promise h3{margin:0 0 8px;font-size:clamp(30px,3.4vw,54px)}
+.pk-promise p{margin:0;font:500 clamp(16px,1.35vw,20px)/1.45 var(--pk-sans)}
+.pk-sign{text-align:center;font:800 10px/1.2 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase}
+.pk-sign span{display:block;font:400 clamp(30px,2.6vw,40px)/1 var(--pk-hand);letter-spacing:0;text-transform:none;border-bottom:2px solid var(--pk-ink);padding:0 10px 4px;margin-bottom:6px}
+
+/* ---------- order ---------- */
+.pk-order{--pk-tab:#2F6BFF;--pk-tabink:#FFFFFF;--pk-cropc:#fff;color:#fff}
+.pk-order.pk-sweep{background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.16) 100%),radial-gradient(75% 65% at 62% 45%,#3A74FF 0%,#2458E6 50%,#15348F 100%)}
+.pk-order-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(26px,4vw,60px) 0 clamp(10px,2vw,30px)}
+.pk-order-copy p{margin:18px 0 0;max-width:26em;font:600 clamp(17px,1.4vw,21px)/1.5 var(--pk-sans)}
+.pk-order-copy .pk-h2{text-shadow:5px 5px 0 var(--pk-ink)}
+.pk-order-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pk-order-facts span{font:800 12px/1 var(--pk-mono);letter-spacing:.12em;text-transform:uppercase;background:var(--pk-ink);color:#fff;padding:9px 11px 8px}
+.pk-coupon-wrap{position:relative;padding:14px}
+.pk-coupon{position:relative;background:var(--pk-paper);color:var(--pk-ink);padding:clamp(18px,2.4vw,32px);outline:3px dashed var(--pk-paper);outline-offset:9px;
+  transition:transform .5s var(--pk-spring),box-shadow .5s}
+.pk-coupon.is-snipped{transform:translateY(8px) rotate(-2.2deg);box-shadow:12px 18px 0 rgba(22,18,27,.55)}
+.pk-scissor{position:absolute;z-index:4;left:-30px;top:-33px;width:40px;height:40px;transition:none;color:var(--pk-paper)}
+.pk-scissor path,.pk-scissor circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.pk-coupon.is-snipping .pk-scissor{transition:transform .9s linear;transform:translateX(calc(var(--cw,500px) + 20px))}
+.pk-coupon-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid var(--pk-ink);padding-bottom:12px}
+.pk-coupon-head h3{margin:0;font-size:clamp(40px,4vw,62px)}
+.pk-coupon-head p{margin:6px 0 0;font:800 11px/1.35 var(--pk-mono);letter-spacing:.12em;text-transform:uppercase}
+.pk-field{display:grid;gap:6px;margin-top:18px}
+.pk-lab{font:800 11px/1.2 var(--pk-mono);letter-spacing:.16em;text-transform:uppercase;margin:0}
+.pk-field input{width:100%;font:400 22px/1.2 var(--pk-marker);color:var(--pk-felt);background:transparent;border:0;border-bottom:2px dotted var(--pk-ink);padding:6px 2px;border-radius:0;min-height:44px}
+.pk-field input::placeholder{color:rgba(22,18,27,.4)}
+.pk-field input:focus-visible{outline:4px solid var(--pk-ink);outline-offset:2px}
+.pk-ticks{border:0;padding:0;margin:18px 0 0;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.pk-ticks legend{float:left;margin-right:6px;padding:0}
+.pk-tick{position:relative;display:inline-flex;align-items:center;gap:10px;font:900 italic 24px/1 var(--pk-display);text-transform:uppercase;cursor:pointer;min-height:44px}
+.pk-tick input{position:absolute;opacity:0;width:30px;height:30px;margin:0;cursor:pointer}
+.pk-tickbox{width:30px;height:30px;border:3px solid var(--pk-ink);display:grid;place-items:center;background:#fff}
+.pk-tickbox svg{width:34px;height:34px;overflow:visible}
+.pk-tickbox path{fill:none;stroke:var(--pk-felt);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .2s ease-in,opacity 0s .2s}
+.pk-tick input:checked+.pk-tickbox path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .3s ease-out,opacity 0s}
+.pk-tick input:focus-visible+.pk-tickbox{outline:4px solid var(--pk-ink);outline-offset:3px}
+.pk-wish{margin-top:18px}
+.pk-wish-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;min-height:34px}
+.pk-wish-list li{font:400 22px/1.3 var(--pk-marker);color:var(--pk-felt)}
+.pk-wish-empty{margin:6px 0 0;font:500 15px/1.4 var(--pk-sans)}
+.pk-wish-empty a{font-weight:800}
+.pk-prices{margin:20px 0 0;display:grid;gap:6px;font:700 14px/1.2 var(--pk-mono);letter-spacing:.04em;text-transform:uppercase}
+.pk-prices div{display:flex;align-items:baseline;gap:8px}
+.pk-prices dt{white-space:nowrap}
+.pk-prices dd{margin:0;white-space:nowrap}
+.pk-prices div::after{content:"";order:1;flex:1;border-bottom:2px dotted rgba(22,18,27,.55);transform:translateY(-3px)}
+.pk-prices dd{order:2}
+.pk-prices .pk-total{border-top:3px solid var(--pk-ink);padding-top:8px;margin-top:4px;font-size:18px}
+.pk-avail{margin:18px 0 0;font:800 12px/1.3 var(--pk-mono);letter-spacing:.14em;text-transform:uppercase}
+.pk-avail b{display:block;font:900 italic 32px/1 var(--pk-display);letter-spacing:0;margin-top:4px}
+.pk-coupon-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.pk-post{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border:3px solid var(--pk-ink);border-radius:14px;background:var(--pk-flash);color:var(--pk-ink);text-decoration:none;
+  font:900 italic 28px/1 var(--pk-display);text-transform:uppercase;box-shadow:0 6px 0 var(--pk-ink);transition:transform .22s var(--pk-spring),box-shadow .22s var(--pk-spring)}
+.pk-post:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pk-ink);transition-duration:.08s}
+.pk-post svg{width:26px;height:26px}
+.pk-post path,.pk-post circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.pk-or{margin:0;font:600 14px/1.4 var(--pk-sans)}
+.pk-or a{font-weight:800}
+.pk-burst--coupon{top:-34px;right:-30px;width:150px;--rot:12deg;z-index:5}
+.pk-burst--coupon b{display:block;font:900 italic 44px/.9 var(--pk-display)}
+.pk-burst--coupon small{display:block;font:800 10px/1.15 var(--pk-mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- back cover ---------- */
+.pk-back{background:var(--pk-ink);color:var(--pk-paper);--pk-cropc:#F7F1E3;padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(30px,4vw,56px);margin-bottom:0;
+  display:grid;grid-template-columns:1fr auto;gap:30px 60px;align-items:end}
+.pk-back-name{font-size:clamp(40px,5vw,80px);margin:0}
+.pk-back-name a{text-decoration-thickness:3px;text-underline-offset:6px}
+.pk-back ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;font:600 12px/1.45 var(--pk-mono);letter-spacing:.08em;text-transform:uppercase;color:#D9D2C4}
+.pk-barcode{background:var(--pk-paper);padding:12px 14px 8px;display:grid;gap:6px;justify-items:center;color:var(--pk-ink)}
+.pk-barcode svg{width:180px;height:64px;display:block}
+.pk-barcode span{font:800 10px/1 var(--pk-mono);letter-spacing:.2em}
+
+/* ---------- thumb-index tabs ---------- */
+.pk-tabs{position:fixed;z-index:50;right:0;top:50%;transform:translateY(-50%);display:grid;gap:6px}
+.pk-tab{display:grid;place-items:center;width:48px;height:112px;text-decoration:none;background:var(--pk-tab);color:var(--pk-tabink);
+  border:3px solid var(--pk-ink);border-right:0;border-radius:14px 0 0 14px;transform:translateX(12px);transition:transform .22s var(--pk-spring);
+  box-shadow:-3px 3px 0 rgba(0,0,0,.35)}
+.pk-tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:900 italic 17px/1 var(--pk-display);text-transform:uppercase;letter-spacing:.03em}
+.pk-tab:hover{transform:translateX(6px)}
+.pk-tab[aria-current="true"]{transform:translateX(-10px)}
+.pk-tab:focus-visible{outline-offset:-9px;outline-color:var(--pk-ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .pk-spread-grid{grid-template-columns:1fr 1fr}
+  .pk-spread-photo{grid-column:1/-1;grid-row:1;max-width:620px;justify-self:center;width:100%}
+  .pk-leaders{display:none}
+  .pk-calls--l .pk-call{grid-template-columns:auto 1fr}
+  .pk-calls--l .pk-call-letter{grid-column:1}
+  .pk-calls--l .pk-circ,.pk-calls--l .pk-call-joke{grid-column:2;justify-self:start;text-align:left}
+  .pk-calls--l .pk-circ{justify-items:start}
+  .pk-calls--l .pk-call-joke{padding:0 0 0 10px}
+  .pk-calls--l .pk-want{left:auto;right:-6px}
+  .pk-ws-grid,.pk-order-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .pk-root{--pk-tabgap:0px;padding-top:10px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+  .pk-page{margin-bottom:12px}
+  .pk-cover{min-height:0}
+  .pk-mast{grid-template-columns:auto 1fr}
+  .pk-mast-r{display:none}
+  .pk-mast-mid{border-right:0;flex-wrap:wrap;gap:2px 10px;padding:8px 12px}
+  .pk-cover-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pk-logo{font-size:clamp(76px,24vw,150px)}
+  .pk-cover-stage{margin:58px 16px clamp(118px,26vw,210px) 34px;transform:rotate(-5deg);width:min(100% - 34px,540px);justify-self:center}
+  .pk-hint-keys{display:none}
+  .pk-burst--price{width:118px;top:-44%;right:-7%}
+  .pk-burst--price b{font-size:36px}
+  .pk-burst--price small{font-size:8.5px}
+  .pk-tag{width:146px;left:-9%;bottom:-62%}
+  .pk-tag-d{font-size:26px}
+  .pk-tag-h{font-size:14px}
+  .pk-tag-card{padding:12px 10px 12px 30px}
+  .pk-rosette--cover{width:108px;right:-4%;bottom:-60%}
+  .pk-rosette--cover .pk-ros-q{font-size:17px}
+  .pk-rosette--cover .pk-ros-s{font-size:7.5px}
+  .pk-rosette--cover .pk-ros-text{display:none}
+  .pk-cover-copy{display:contents}
+  .pk-kicker{order:1;margin-top:18px}
+  .pk-logo{order:2}
+  .pk-cover-stage{order:3}
+  .pk-cover-sub{order:4}
+  .pk-cover-row{order:5}
+  .pk-spread-head{grid-template-columns:1fr}
+  .pk-tally{grid-column:1;grid-row:auto;justify-self:start}
+  .pk-spread-grid{grid-template-columns:1fr 1fr}
+  .pk-spread-photo{max-width:none}
+  .pk-try-head{grid-template-columns:1fr}
+  .pk-try-stage{padding:14px 4px 30px}
+  .pk-seq{grid-template-columns:1fr}
+  .pk-step{min-height:38px}
+  .pk-promise-in{grid-template-columns:1fr}
+  .pk-ws-photo{min-height:380px}
+  .pk-back{grid-template-columns:1fr}
+  .pk-tabs{top:auto;bottom:0;left:0;right:0;transform:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:0 4px env(safe-area-inset-bottom);background:var(--pk-desk)}
+  .pk-tab{width:auto;height:48px;border:3px solid var(--pk-ink);border-bottom:0;border-radius:12px 12px 0 0;transform:translateY(8px)}
+  .pk-tab span{writing-mode:horizontal-tb;transform:none;font-size:11px;letter-spacing:0;overflow:hidden;text-overflow:clip}
+  .pk-tab:hover{transform:translateY(4px)}
+  .pk-tab[aria-current="true"]{transform:translateY(0)}
+}
+@media (max-width:600px){
+  .pk-spread-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .pk-mast-name{font-size:19px;padding:8px 10px 6px}
+  .pk-mast-mid strong{font-size:18px}
+  .pk-call-num{font-size:62px}
+  .pk-coupon-wrap{padding:22px 12px 14px}
+  .pk-scissor{left:-14px;top:-32px}
+  .pk-burst--coupon{right:-4px;top:-44px;width:108px}
+  .pk-burst--coupon small{font-size:8.5px}
+  .pk-burst--coupon b{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pk-root *,.pk-root *::before,.pk-root *::after{animation:none!important;transition:none!important}
+  html.pk-js .pk-stamp:not(.is-in){opacity:1}
+}
+</style>
+</head>
+<body class="pk-body">
+<main class="pk-root" id="pk-root">
+
+<nav class="pk-tabs" aria-label="Catalogue pages">
+  <a class="pk-tab" href="#pk-cover" style="--pk-tab:#5A2FD6;--pk-tabink:#fff"><span>Cover</span></a>
+  <a class="pk-tab" href="#pk-spread" style="--pk-tab:#B4EE2E;--pk-tabink:#16121B"><span>In the box</span></a>
+  <a class="pk-tab" href="#pk-tryme" style="--pk-tab:#12B5A5;--pk-tabink:#16121B"><span>Try me</span></a>
+  <a class="pk-tab" href="#pk-workshop" style="--pk-tab:#FF4F9E;--pk-tabink:#16121B"><span>Workshop</span></a>
+  <a class="pk-tab" href="#pk-order" style="--pk-tab:#2F6BFF;--pk-tabink:#fff"><span>Order</span></a>
+</nav>
+
+<!-- ===================== COVER ===================== -->
+<section id="pk-cover" class="pk-page pk-cover pk-sweep" aria-labelledby="pk-logo">
+  <header class="pk-mast">
+    <span class="pk-mast-name pk-disp">Small Hours <b>Mail Order</b></span>
+    <span class="pk-mast-mid"><strong>Launch issue</strong> February 2027 · synths, noise &amp; other toys</span>
+    <span class="pk-mast-r">Toys for grown-up ears</span>
+  </header>
+
+  <div class="pk-cover-grid">
+    <div class="pk-cover-copy">
+      <p class="pk-kicker pk-disp"><span class="pk-new pk-stamp">New!</span> The pocket synthesizer</p>
+      <h1 class="pk-logo" id="pk-logo"><span class="pk-sr">Plonk</span><span class="pk-logo-word" aria-hidden="true"><span data-l="P" style="--r:-6deg;--y:.02em">P</span><span data-l="L" style="--r:4deg;--y:-.05em">L</span><span data-l="O" style="--r:-3deg;--y:.03em">O</span><span data-l="N" style="--r:5deg;--y:-.03em">N</span><span data-l="K" style="--r:-4deg;--y:.04em">K</span></span></h1>
+      <p class="pk-cover-sub pk-plate">A pocket synthesizer for <b>iPhone and iPad</b>. Four oscillators, twelve effects, a sixteen-step sequencer and sixty-four presets, in a toy you can carry. <b>£6.99. No subscription.</b></p>
+      <div class="pk-cover-row">
+        <div class="pk-soundbox">
+          <button class="pk-switch" type="button" role="switch" aria-checked="false" data-sound>Sound <span class="pk-switch-track" aria-hidden="true"><span>OFF</span><span>ON</span><span class="pk-switch-knob"></span></span></button>
+          <p class="pk-hint">Flip it, then press the pads.<span class="pk-hint-keys"> Keys 1–4 work too.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pk-cover-stage" id="pk-hero-stage">
+      <div class="pk-floor" aria-hidden="true"></div>
+      <div class="pk-toy" id="pk-hero-toy" role="group" aria-label="Plonk toy: four playable pads">
+        <svg class="pk-toy-strap" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 18 C 6 4, -8 70, 18 104 C 30 120, 52 112, 54 92" stroke="#16121B" stroke-width="9"/><path d="M50 18 C 6 4, -8 70, 18 104 C 30 120, 52 112, 54 92" stroke="#2F6BFF" stroke-width="5" stroke-dasharray="7 5"/></svg>
+        <div class="pk-toy-shell">
+          <svg class="pk-toy-pcb" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="4,30 30,30 40,20 70,20"/><polyline points="4,62 22,62 30,70 60,70 66,76 100,76"/><polyline points="70,8 92,8 100,16 150,16"/><polyline points="100,40 120,40 128,48 156,48"/><polyline points="44,90 80,90 88,82 140,82"/><polyline points="20,8 20,22"/><path d="M84 28 V60 M92 28 V60 M100 28 V36"/><rect x="78" y="34" width="28" height="18" rx="2"/><rect x="120" y="60" width="16" height="10" rx="1.5"/><circle cx="4" cy="30" r="2.4"/><circle cx="4" cy="62" r="2.4"/><circle cx="150" cy="16" r="2.4"/><circle cx="156" cy="48" r="2.4"/><circle cx="140" cy="82" r="2.4"/><circle cx="70" cy="20" r="2.4"/><circle cx="100" cy="76" r="2.4"/></svg>
+          <span class="pk-toy-gloss" aria-hidden="true"></span>
+          <span class="pk-toy-port" aria-hidden="true"></span>
+          <div class="pk-toy-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="pk-toy-knob" aria-hidden="true"></span>
+          <div class="pk-toy-lcd" aria-hidden="true"><div class="pk-lcd-screen"><span class="pk-lcd-big">PLONK</span><svg class="pk-lcd-wave" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 15 Q12.5 0 25 15 T50 15 T75 15 T100 15"/></svg><span class="pk-lcd-msg">Press a pad</span></div></div>
+          <span class="pk-toy-grille" aria-hidden="true"></span>
+          <div class="pk-toy-pads">
+            <button class="pk-pad" type="button" data-row="0" style="--c:var(--pk-red);--t:#fff" aria-label="Pad 1, oscillator 1"><span>1</span></button>
+            <button class="pk-pad" type="button" data-row="1" style="--c:var(--pk-yel)" aria-label="Pad 2, oscillator 2"><span>2</span></button>
+            <button class="pk-pad" type="button" data-row="2" style="--c:var(--pk-blu);--t:#fff" aria-label="Pad 3, oscillator 3"><span>3</span></button>
+            <button class="pk-pad" type="button" data-row="3" style="--c:var(--pk-grn)" aria-label="Pad 4, oscillator 4"><span>4</span></button>
+          </div>
+          <span class="pk-toy-brand" aria-hidden="true">PLONK · SMALL HOURS</span>
+        </div>
+      </div>
+      <div class="pk-burst pk-burst--price pk-stamp" data-burst="22"><span class="pk-burst-in"><small>Only</small><b>£6.99</b><small>Pay once<br>No<br>subscription</small></span></div>
+      <div class="pk-tag pk-stamp"><div class="pk-tag-wrap"><div class="pk-tag-card"><span class="pk-tag-k">Out on</span><span class="pk-tag-d">14 Feb 2027</span><span class="pk-tag-h">Say it with oscillators.</span></div></div></div>
+      <figure class="pk-rosette pk-rosette--cover pk-stamp" data-rosette="As reviewed · Pocket Gear magazine · " style="margin:0"><figcaption class="pk-ros-in"><span class="pk-ros-q">“Absurdly fun”</span><span class="pk-ros-s">Pocket Gear magazine</span></figcaption></figure>
+    </div>
+  </div>
+
+  <footer class="pk-fine">
+    <p>Batteries not included. (It's an app. Your phone has some.)</p>
+    <p>Warning: contains small sounds. Not suitable for quiet carriages.</p>
+    <span class="pk-cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </footer>
+</section>
+
+<!-- ===================== SPREAD ===================== -->
+<section id="pk-spread" class="pk-page pk-spread" aria-labelledby="pk-spread-h">
+  <div class="pk-folio"><span>Small Hours Mail Order</span><span class="pk-folio-chip">In the box</span><span class="pk-folio-r">Plonk · iPhone &amp; iPad <span class="pk-cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+  <header class="pk-spread-head">
+    <h2 class="pk-disp pk-h2" id="pk-spread-h">Everything in the box<sup>*</sup></h2>
+    <p class="pk-spread-note"><sup>*</sup>There is no box. It's an app. Grab a felt-tip and circle what you want, like you did with the catalogue before your birthday. Your circles go on the order form at the back.</p>
+    <p class="pk-tally" aria-live="polite">Circled <b id="pk-tally-n">0</b> of 6</p>
+  </header>
+
+  <div class="pk-spread-grid" id="pk-spread-grid">
+    <svg class="pk-leaders" id="pk-leaders" aria-hidden="true"></svg>
+    <ol class="pk-calls pk-calls--l">
+      <li class="pk-call" data-letter="A"><span class="pk-call-letter" aria-hidden="true">A</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="presets" data-letter="A"><span class="pk-call-num">64</span><span class="pk-call-name">Factory presets</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">Sixty-four sounds out of the box, and there isn't even a box.</p></li>
+      <li class="pk-call" data-letter="B"><span class="pk-call-letter" aria-hidden="true">B</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="midi" data-letter="B"><span class="pk-call-num">MIDI</span><span class="pk-call-name">&amp; Bluetooth MIDI</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">Plays nicely with keyboards, with the cable or without it.</p></li>
+      <li class="pk-call" data-letter="C"><span class="pk-call-letter" aria-hidden="true">C</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="wav" data-letter="C"><span class="pk-call-num"><small>.</small>WAV</span><span class="pk-call-name">Export</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">Keep what you make. Send it to your mum.</p></li>
+    </ol>
+
+    <div class="pk-spread-photo pk-sweep">
+      <div class="pk-toy-wrap">
+        <div class="pk-floor" aria-hidden="true"></div>
+        <div class="pk-toy" id="pk-spread-toy" aria-hidden="true">
+          <svg class="pk-toy-strap" viewBox="0 0 60 120"><path d="M50 18 C 6 4, -8 70, 18 104 C 30 120, 52 112, 54 92" stroke="#16121B" stroke-width="9"/><path d="M50 18 C 6 4, -8 70, 18 104 C 30 120, 52 112, 54 92" stroke="#2F6BFF" stroke-width="5" stroke-dasharray="7 5"/></svg>
+          <div class="pk-toy-shell">
+            <svg class="pk-toy-pcb" viewBox="0 0 160 100" preserveAspectRatio="none"><polyline points="4,30 30,30 40,20 70,20"/><polyline points="4,62 22,62 30,70 60,70 66,76 100,76"/><polyline points="70,8 92,8 100,16 150,16"/><polyline points="100,40 120,40 128,48 156,48"/><polyline points="44,90 80,90 88,82 140,82"/><rect x="78" y="34" width="28" height="18" rx="2"/><circle cx="4" cy="30" r="2.4"/><circle cx="4" cy="62" r="2.4"/><circle cx="150" cy="16" r="2.4"/><circle cx="156" cy="48" r="2.4"/><circle cx="140" cy="82" r="2.4"/></svg>
+            <span class="pk-toy-gloss"></span>
+            <span class="pk-toy-port"></span>
+            <div class="pk-toy-leds"><i class="is-on"></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i></div>
+            <span class="pk-toy-knob" style="--knob:30deg"></span>
+            <div class="pk-toy-lcd"><div class="pk-lcd-screen"><span class="pk-lcd-big">PLONK</span><svg class="pk-lcd-wave" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 25 H12 V5 H37 V25 H62 V5 H87 V25 H100"/></svg><span class="pk-lcd-msg">Preset 01 / 64</span></div></div>
+            <span class="pk-toy-grille"></span>
+            <div class="pk-toy-pads">
+              <span class="pk-pad" style="--c:var(--pk-red)"></span><span class="pk-pad" style="--c:var(--pk-yel)"></span>
+              <span class="pk-pad" style="--c:var(--pk-blu)"></span><span class="pk-pad" style="--c:var(--pk-grn)"></span>
+            </div>
+            <span class="pk-toy-brand">PLONK · SMALL HOURS</span>
+            <span class="pk-mark" data-for="A" style="left:44%;top:20%">A</span>
+            <span class="pk-mark" data-for="B" style="left:1%;top:41%">B</span>
+            <span class="pk-mark" data-for="C" style="left:27%;top:72%">C</span>
+            <span class="pk-mark" data-for="D" style="left:51%;top:7.4%">D</span>
+            <span class="pk-mark" data-for="E" style="left:87%;top:12%">E</span>
+            <span class="pk-mark" data-for="F" style="left:70%;top:49%">F</span>
+          </div>
+        </div>
+      </div>
+      <div class="pk-photo-cap"><span>Fig. 1 · Plonk, actual size*</span><span>*on an iPad</span></div>
+    </div>
+
+    <ol class="pk-calls pk-calls--r">
+      <li class="pk-call" data-letter="D"><span class="pk-call-letter" aria-hidden="true">D</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="seq" data-letter="D"><span class="pk-call-num">16</span><span class="pk-call-name">Step sequencer</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">Sixteen steps. Write a loop before the kettle boils.</p></li>
+      <li class="pk-call" data-letter="E"><span class="pk-call-letter" aria-hidden="true">E</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="fx" data-letter="E"><span class="pk-call-num">12</span><span class="pk-call-name">Built-in effects</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">A full dozen. Like eggs, but louder.</p></li>
+      <li class="pk-call" data-letter="F"><span class="pk-call-letter" aria-hidden="true">F</span>
+        <button class="pk-circ" type="button" aria-pressed="false" data-id="osc" data-letter="F"><span class="pk-call-num">4</span><span class="pk-call-name">Oscillators</span><span class="pk-call-hint">Circle it</span></button>
+        <p class="pk-call-joke">Four times the oscillators of a one-oscillator synth. We checked.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== TRY ME ===================== -->
+<section id="pk-tryme" class="pk-page pk-tryme" aria-labelledby="pk-try-h">
+  <div class="pk-folio"><span>Small Hours Mail Order</span><span class="pk-folio-chip">Try me</span><span class="pk-folio-r">Demo model · press firmly</span></div>
+  <div class="pk-try-head">
+    <div class="pk-burst pk-try-burst pk-stamp" data-burst="18"><span class="pk-burst-in"><b>Try<br>me!</b><small>Go on</small></span></div>
+    <div class="pk-try-copy">
+      <h2 class="pk-disp pk-h2" id="pk-try-h">Nobody's watching.</h2>
+      <p>Four rows, one per oscillator. Sixteen steps, like the real sequencer. Light some squares, press PLAY, then SHAKE it until something good falls out.</p>
+    </div>
+  </div>
+  <div class="pk-try-stage pk-sweep">
+    <div class="pk-slab" role="group" aria-label="Try-me step pad">
+      <div class="pk-slab-top">
+        <div class="pk-slab-lcd"><div class="pk-lcd-screen"><span class="pk-lcd-big">PLONK</span><span class="pk-lcd-msg" id="pk-seq-lcd" aria-live="polite">Stopped · press play</span></div></div>
+        <div class="pk-slab-btns">
+          <button class="pk-key pk-key--play" type="button" aria-pressed="false" id="pk-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg><span>Play</span></button>
+          <button class="pk-key" type="button" id="pk-shake">Shake</button>
+          <button class="pk-key" type="button" id="pk-clear">Clear</button>
+          <button class="pk-switch" type="button" role="switch" aria-checked="false" data-sound>Sound <span class="pk-switch-track" aria-hidden="true"><span>OFF</span><span>ON</span><span class="pk-switch-knob"></span></span></button>
+        </div>
+      </div>
+      <div class="pk-seq" id="pk-seq"></div>
+      <div class="pk-slab-foot"><span>4 oscillators × 16 steps</span><span>Arrow keys move · space lights</span></div>
+    </div>
+  </div>
+  <p class="pk-try-note"><b>Honest label</b> This pad is a toy demo we built for this page, so you can hear the idea. The real Plonk has 64 factory presets and 12 built-in effects, and doesn't sound like a web page.</p>
+</section>
+
+<!-- ===================== WORKSHOP ===================== -->
+<section id="pk-workshop" class="pk-page pk-workshop" aria-labelledby="pk-ws-h">
+  <div class="pk-folio"><span>Small Hours Mail Order</span><span class="pk-folio-chip">From the workshop</span><span class="pk-folio-r">Staff pick</span></div>
+  <div class="pk-ws-grid">
+    <div class="pk-ws-copy">
+      <p class="pk-ws-kick">Staff pick · from the workshop</p>
+      <h2 class="pk-disp pk-h2" id="pk-ws-h">It started as a weekend game jam.</h2>
+      <p class="pk-ws-body">Plonk came out of a weekend game jam. Small Hours is three people. That's the whole story, and we like it short.</p>
+      <p class="pk-ws-body">It began as play, so it's priced like a toy: £6.99, once. No subscription, no tiers, no "pro".</p>
+    </div>
+    <div class="pk-ws-photo pk-sweep">
+      <figure class="pk-rosette pk-rosette--big pk-stamp" data-rosette="As reviewed in · Pocket Gear magazine · Absurdly fun · " style="margin:0"><blockquote class="pk-ros-in" style="margin:0"><span class="pk-ros-q">“Absurdly fun”</span><span class="pk-ros-s">— Pocket Gear magazine</span></blockquote></figure>
+      <div class="pk-burst pk-jam pk-stamp" data-burst="16"><span class="pk-burst-in"><b>Born in<br>a jam</b><small>one weekend</small></span></div>
+      <div class="pk-qc pk-stamp"><b>QC passed</b>Inspected by all 3 of us<div class="pk-qc-boxes" aria-hidden="true"><i><svg viewBox="0 0 20 20"><path d="M3 11 L8 16 L17 4"/></svg></i><i><svg viewBox="0 0 20 20"><path d="M3 10 L8 15 L17 5"/></svg></i><i><svg viewBox="0 0 20 20"><path d="M4 11 L8 15 L16 3"/></svg></i></div></div>
+    </div>
+  </div>
+  <div class="pk-promise">
+    <div class="pk-promise-in">
+      <div class="pk-promise-seal" aria-hidden="true"><span><b>£6.99</b><small>ONCE</small></span></div>
+      <div><h3 class="pk-disp">The No-Subscription Promise</h3><p>Pay £6.99 once. No subscription. That's the deal.</p></div>
+      <p class="pk-sign"><span>Small Hours</span>All three of us</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ORDER ===================== -->
+<section id="pk-order" class="pk-page pk-order pk-sweep" aria-labelledby="pk-order-h">
+  <div class="pk-folio"><span>Small Hours Mail Order</span><span class="pk-folio-chip">Order form</span><span class="pk-folio-r">Cut along the dotted line</span></div>
+  <div class="pk-order-grid">
+    <div class="pk-order-copy">
+      <h2 class="pk-disp pk-h2" id="pk-order-h">Send off for one.</h2>
+      <p>Fill it in, snip it out, post it to us. Posting opens an email to Small Hours with your circles on it, because it's 2027 and the postbox is your phone.</p>
+      <div class="pk-order-facts"><span>£6.99</span><span>No subscription</span><span>iPhone &amp; iPad</span><span>14 Feb 2027</span></div>
+    </div>
+    <div class="pk-coupon-wrap">
+      <form class="pk-coupon" id="pk-coupon" aria-labelledby="pk-coupon-h">
+        <svg class="pk-scissor" viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="9" cy="30" r="6"/><path d="M14 13 L36 30 M14 27 L36 10"/></svg>
+        <div class="pk-burst pk-burst--coupon pk-stamp pk-onflash" data-burst="20"><span class="pk-burst-in"><b>£6.99</b><small>No<br>subscription</small></span></div>
+        <div class="pk-coupon-head"><div><h3 class="pk-disp" id="pk-coupon-h">Order form</h3><p>Plonk · the pocket synthesizer<br>for iPhone &amp; iPad</p></div></div>
+        <label class="pk-field"><span class="pk-lab">My name</span><input type="text" name="name" id="pk-name" autocomplete="name" placeholder="write it here"></label>
+        <fieldset class="pk-ticks"><legend class="pk-lab">I'm on</legend>
+          <label class="pk-tick"><input type="checkbox" value="iPhone" name="on"><span class="pk-tickbox"><svg viewBox="0 0 30 30"><path pathLength="1" d="M5 15 C 8 17, 10 21, 12 25 C 16 15, 22 7, 33 -2"/></svg></span>iPhone</label>
+          <label class="pk-tick"><input type="checkbox" value="iPad" name="on"><span class="pk-tickbox"><svg viewBox="0 0 30 30"><path pathLength="1" d="M5 15 C 8 17, 10 21, 12 25 C 16 15, 22 7, 33 -2"/></svg></span>iPad</label>
+        </fieldset>
+        <div class="pk-wish"><p class="pk-lab">My wish list (circled in this catalogue)</p><ul class="pk-wish-list" id="pk-wish" aria-live="polite"></ul><p class="pk-wish-empty" id="pk-wish-empty">Nothing circled yet. <a href="#pk-spread">Go back and circle something.</a></p></div>
+        <dl class="pk-prices">
+          <div><dt>Plonk × one</dt><dd>£6.99</dd></div>
+          <div><dt>Subscription</dt><dd>None</dd></div>
+          <div><dt>Postage &amp; packing</dt><dd>None (it's an app)</dd></div>
+          <div class="pk-total"><dt>Total</dt><dd>£6.99</dd></div>
+        </dl>
+        <p class="pk-avail">Available from <b>14 February 2027</b></p>
+        <div class="pk-coupon-foot">
+          <a class="pk-post pk-onflash" id="pk-post" href="mailto:hi@smallhours.example?subject=Order%20form%3A%20one%20Plonk"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="9" cy="30" r="6"/><path d="M14 13 L36 30 M14 27 L36 10"/></svg>Snip &amp; post</a>
+          <p class="pk-or">or write to <a href="mailto:hi@smallhours.example">hi@smallhours.example</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BACK COVER ===================== -->
+<footer class="pk-page pk-back" id="pk-back">
+  <div>
+    <p class="pk-disp pk-back-name">Small Hours · <a href="mailto:hi@smallhours.example">hi@smallhours.example</a></p>
+    <ul>
+      <li>Plonk is a pocket synthesizer for iPhone and iPad. £6.99. No subscription. Out 14 February 2027.</li>
+      <li>Not a toy. Well. A bit of a toy.</li>
+      <li>Keep away from quiet carriages, libraries and sleeping flatmates.</li>
+    </ul>
+  </div>
+  <div class="pk-barcode"><svg id="pk-barcode" viewBox="0 0 180 64" preserveAspectRatio="none" aria-hidden="true"></svg><span>PLONK · SMALL HOURS</span></div>
+</footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const doc = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  doc.classList.add('pk-js');
+
+  /* ---- lite rendering: touch devices and software-only WebGL ---- */
+  function softwareGL() {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      if (!gl) return true;
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      return /swiftshader|llvmpipe|software|basic render/i.test(r);
+    } catch (e) { return false; }
+  }
+  const stage = params.get('stage');
+  const lite = stage === 'lite' || (stage !== 'full' && (matchMedia('(hover: none) and (pointer: coarse)').matches || softwareGL()));
+  doc.classList.toggle('is-lite', lite);
+
+  /* ---- generated print furniture ---- */
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const NS = 'http://www.w3.org/2000/svg';
+  $$('[data-burst]').forEach((el, k) => {
+    const n = +el.dataset.burst || 18, r = rng(k * 97 + 11), pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+      const rad = i % 2 ? 72 + r() * 6 : 98 + r() * 4;
+      pts.push((100 + Math.cos(a) * rad).toFixed(1) + ',' + (100 + Math.sin(a) * rad).toFixed(1));
+    }
+    el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="${pts.join(' ')}"/></svg>`);
+  });
+  $$('[data-rosette]').forEach((el, k) => {
+    const N = 26, pts = [];
+    for (let i = 0; i <= N * 10; i++) {
+      const a = (i / (N * 10)) * Math.PI * 2, rad = 95 + 4 * Math.cos(N * a);
+      pts.push((i ? 'L' : 'M') + (100 + Math.cos(a) * rad).toFixed(2) + ' ' + (100 + Math.sin(a) * rad).toFixed(2));
+    }
+    const id = 'pk-rp' + k;
+    el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 200" aria-hidden="true"><path class="pk-ros-edge" d="${pts.join('')}Z"/><circle class="pk-ros-ring" cx="100" cy="100" r="82"/><circle class="pk-ros-ring" cx="100" cy="100" r="62"/><path id="${id}" fill="none" d="M100 28 a72 72 0 1 1 -0.01 0"/><text class="pk-ros-text"><textPath href="#${id}" textLength="448" lengthAdjust="spacing">${el.dataset.rosette.toUpperCase()}</textPath></text></svg>`);
+  });
+  (function barcode() {
+    const svg = $('#pk-barcode'); if (!svg) return;
+    const r = rng(1402); let x = 4, out = '';
+    while (x < 172) { const w = 1 + Math.floor(r() * 3.2); if (r() > .38) out += `<rect x="${x}" y="0" width="${w}" height="64" fill="#16121B"/>`; x += w + (r() > .5 ? 1 : 2); }
+    svg.innerHTML = out;
+  })();
+
+  /* ---- sound: opt-in, created on the switch gesture ---- */
+  let ctx = null, master = null, soundOn = false;
+  const switches = $$('[data-sound]');
+  function setSound(on) {
+    soundOn = on;
+    if (on && !ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = .32;
+        const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      }
+    }
+    if (on && ctx && ctx.state === 'suspended') ctx.resume();
+    switches.forEach(s => s.setAttribute('aria-checked', String(on)));
+    lcdHero(on ? 'Sound on · press a pad' : 'Sound off');
+    seqLcd();
+  }
+  switches.forEach(s => s.addEventListener('click', () => setSound(!soundOn)));
+  const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+  const PENT = [0, 3, 5, 7, 10, 12, 15];
+  function voice(row, t, step) {
+    if (!ctx || !soundOn) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(); let end = t + .3, node = o;
+    if (row === 0) { // the plonk: a sine that falls
+      o.type = 'sine'; o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(110, t + .13);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.95, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .42); end = t + .45;
+    } else if (row === 1) {
+      o.type = 'square'; o.frequency.setValueAtTime(midi(72 + PENT[(step * 3 + 1) % 7]), t);
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(700, t + .18); o.connect(f); node = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .22); end = t + .24;
+    } else if (row === 2) {
+      o.type = 'triangle'; o.frequency.setValueAtTime(midi(43 + [0, 0, 7, 5][Math.floor(step / 4) % 4]), t);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .32); end = t + .34;
+    } else {
+      o.type = 'square'; o.frequency.setValueAtTime(3520 + (step % 2) * 600, t);
+      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5000; o.connect(f); node = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .05); end = t + .06;
+    }
+    node.connect(g); g.connect(master); o.start(t); o.stop(end);
+  }
+
+  /* ---- the cover toy ---- */
+  const heroToy = $('#pk-hero-toy');
+  const heroMsg = $('.pk-lcd-msg', heroToy), heroWave = $('.pk-lcd-wave path', heroToy), heroKnob = $('.pk-toy-knob', heroToy);
+  const heroLeds = $$('.pk-toy-leds i', heroToy);
+  const WAVES = ['M0 15 Q6 -12 12 15 T24 15 Q30 6 36 15 T48 15 Q54 11 60 15 T72 15 L100 15', 'M0 25 H12 V5 H37 V25 H62 V5 H87 V25 H100', 'M0 25 L12.5 5 L37.5 25 L62.5 5 L87.5 25 L100 15', 'M0 25 L25 5 V25 L50 5 V25 L75 5 V25 L100 5'];
+  const NAMES = ['Plonk!', 'Bleep', 'Bwomp', 'Tick'];
+  function lcdHero(t) { if (heroMsg) heroMsg.textContent = t; }
+  let knob = -40, ledTimer = 0;
+  function hit(row) {
+    const pad = $(`.pk-pad[data-row="${row}"]`, heroToy); if (!pad) return;
+    pad.classList.remove('is-hit'); void pad.offsetWidth; pad.classList.add('is-hit');
+    setTimeout(() => pad.classList.remove('is-hit'), 110);
+    heroWave.setAttribute('d', WAVES[row]);
+    knob = knob >= 220 ? -40 : knob + 26; heroKnob.style.setProperty('--knob', knob + 'deg');
+    heroLeds.forEach((l, i) => l.classList.toggle('is-on', Math.floor(i / 4) === row));
+    clearTimeout(ledTimer); ledTimer = setTimeout(() => heroLeds.forEach(l => l.classList.remove('is-on')), 420);
+    if (soundOn && ctx) { voice(row, ctx.currentTime + .005, row * 2); lcdHero(`Osc ${row + 1} · ${NAMES[row]}`); }
+    else lcdHero('Sound off · flip the switch');
+  }
+  $$('.pk-pad[data-row]', heroToy).forEach(p => {
+    const row = +p.dataset.row;
+    p.addEventListener('pointerdown', e => { if (e.button === 0) hit(row); });
+    p.addEventListener('click', e => { if (e.detail === 0) hit(row); }); // keyboard
+  });
+  let coverOn = true;
+  document.addEventListener('keydown', e => {
+    if (!coverOn || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (/^[1-4]$/.test(e.key)) hit(+e.key - 1);
+  });
+
+  /* ---- Circle It! ---- */
+  const FEATURES = { presets: '64 factory presets', midi: 'MIDI & Bluetooth MIDI', wav: 'Export to WAV', seq: '16-step sequencer', fx: '12 built-in effects', osc: '4 oscillators' };
+  const WANTS = ['want!', 'yes!!', 'ooh', 'this one', 'mine', 'please'];
+  const STORE = 'pk:circled';
+  let circled = new Set();
+  try { circled = new Set(JSON.parse(localStorage.getItem(STORE) || '[]').filter(id => id in FEATURES)); } catch (e) {}
+  function loop(seed) { // a wobbly hand-drawn loop, slightly more than one turn
+    const r = rng(seed), N = 40, turns = 1.13, a0 = -2.6 + r() * .5, pts = [];
+    for (let i = 0; i <= N; i++) {
+      const p = i / N, a = a0 + p * turns * Math.PI * 2;
+      const rx = 92 * (1 - .07 * p) + (r() - .5) * 3, ry = 44 * (1 + .1 * p) + (r() - .5) * 3;
+      pts.push([100 + Math.cos(a) * rx + p * 5, 50 + Math.sin(a) * ry - p * 3]);
+    }
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    }
+    return d;
+  }
+  const circs = $$('.pk-circ');
+  circs.forEach((b, i) => {
+    b.insertAdjacentHTML('beforeend', `<svg class="pk-ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${loop(i * 31 + 7)}"/></svg><span class="pk-want" aria-hidden="true">${WANTS[i % WANTS.length]}</span>`);
+    b.setAttribute('aria-label', `Circle ${FEATURES[b.dataset.id]}: add it to your wish list`);
+    b.addEventListener('click', () => setCircled(b.dataset.id, !circled.has(b.dataset.id)));
+  });
+  function setCircled(id, on) {
+    on ? circled.add(id) : circled.delete(id);
+    try { localStorage.setItem(STORE, JSON.stringify([...circled])); } catch (e) {}
+    render();
+  }
+  const wish = $('#pk-wish'), wishEmpty = $('#pk-wish-empty'), tally = $('#pk-tally-n');
+  function render() {
+    circs.forEach(b => {
+      const on = circled.has(b.dataset.id);
+      b.setAttribute('aria-pressed', String(on));
+      $('.pk-call-hint', b).textContent = on ? 'Circled · tap to rub out' : 'Circle it';
+    });
+    tally.textContent = circled.size;
+    const order = Object.keys(FEATURES).filter(id => circled.has(id));
+    wish.innerHTML = order.map(id => `<li>${FEATURES[id].replace('&', '&amp;')}</li>`).join('');
+    wishEmpty.hidden = order.length > 0;
+    compose();
+  }
+
+  /* ---- leader lines (computed from the markers on the tilted toy) ---- */
+  const leaders = $('#pk-leaders'), grid = $('#pk-spread-grid');
+  function drawLeaders() {
+    if (!leaders || getComputedStyle(leaders).display === 'none') return;
+    const g = grid.getBoundingClientRect(); let out = '';
+    $$('.pk-call').forEach(li => {
+      const L = li.dataset.letter, bub = $('.pk-call-letter', li).getBoundingClientRect();
+      const mk = $(`.pk-mark[data-for="${L}"]`); if (!mk) return;
+      const m = mk.getBoundingClientRect();
+      const right = li.closest('.pk-calls--r');
+      const x1 = (right ? bub.left : bub.right) - g.left, y1 = bub.top + bub.height / 2 - g.top;
+      const x2 = m.left + m.width / 2 - g.left, y2 = m.top + m.height / 2 - g.top;
+      out += `<line data-l="${L}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/>`;
+    });
+    leaders.innerHTML = out;
+  }
+  function hot(L, on) {
+    const ln = leaders && $(`line[data-l="${L}"]`, leaders); if (ln) ln.classList.toggle('is-hot', on);
+    const mk = $(`.pk-mark[data-for="${L}"]`); if (mk) mk.classList.toggle('is-hot', on);
+  }
+  $$('.pk-call').forEach(li => {
+    const L = li.dataset.letter;
+    li.addEventListener('pointerenter', () => hot(L, true));
+    li.addEventListener('pointerleave', () => hot(L, false));
+    li.addEventListener('focusin', () => hot(L, true));
+    li.addEventListener('focusout', () => hot(L, false));
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(() => drawLeaders()).observe(grid);
+
+  /* ---- TRY ME step pad ---- */
+  const ROWS = [{ c: 'var(--pk-red)', t: '#fff' }, { c: 'var(--pk-yel)', t: '#16121B' }, { c: 'var(--pk-blu)', t: '#fff' }, { c: 'var(--pk-grn)', t: '#16121B' }];
+  const DEFAULT = [
+    [1,0,0,0, 1,0,0,0, 1,0,0,1, 1,0,0,0],
+    [0,0,1,0, 0,0,0,1, 0,0,1,0, 0,1,0,0],
+    [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0],
+    [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1]
+  ];
+  let pat = DEFAULT.map(r => r.slice());
+  const seq = $('#pk-seq'), steps = [], leds = [];
+  for (let b = 0; b < 2; b++) {
+    const bank = document.createElement('div'); bank.className = 'pk-bank';
+    bank.innerHTML = `<div class="pk-bank-k"><span>Steps ${b * 8 + 1}–${b * 8 + 8}</span><span>Bank ${'AB'[b]}</span></div><span></span>`;
+    for (let s = 0; s < 8; s++) { const led = document.createElement('i'); led.className = 'pk-seq-led'; bank.appendChild(led); leds[b * 8 + s] = led; }
+    ROWS.forEach((R, r) => {
+      const k = document.createElement('span'); k.className = 'pk-row-k'; k.style.setProperty('--c', R.c); k.style.setProperty('--t', R.t); k.textContent = r + 1; k.setAttribute('aria-hidden', 'true');
+      bank.appendChild(k);
+      for (let s = 0; s < 8; s++) {
+        const st = b * 8 + s, btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'pk-step' + (Math.floor(st / 4) % 2 ? ' is-q2' : '');
+        btn.style.setProperty('--c', R.c);
+        btn.setAttribute('aria-label', `Oscillator ${r + 1}, step ${st + 1}`);
+        btn.dataset.r = r; btn.dataset.s = st; btn.tabIndex = -1;
+        bank.appendChild(btn); (steps[r] = steps[r] || [])[st] = btn;
+      }
+    });
+    seq.appendChild(bank);
+  }
+  steps[0][0].tabIndex = 0;
+  function paint() { steps.forEach((row, r) => row.forEach((b, s) => b.setAttribute('aria-pressed', String(!!pat[r][s])))); }
+  seq.addEventListener('click', e => {
+    const b = e.target.closest('.pk-step'); if (!b) return;
+    const r = +b.dataset.r, s = +b.dataset.s; pat[r][s] = pat[r][s] ? 0 : 1; paint();
+    if (pat[r][s] && soundOn && ctx && !playing) voice(r, ctx.currentTime + .005, s);
+  });
+  seq.addEventListener('keydown', e => {
+    const b = e.target.closest('.pk-step'); if (!b) return;
+    let r = +b.dataset.r, s = +b.dataset.s;
+    const mv = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -16], End: [0, 16] }[e.key];
+    if (!mv) return; e.preventDefault();
+    r = Math.max(0, Math.min(3, r + mv[0])); s = Math.max(0, Math.min(15, s + mv[1]));
+    b.tabIndex = -1; const n = steps[r][s]; n.tabIndex = 0; n.focus();
+  });
+  let playing = false, cur = -1, timer = 0, tryOn = false;
+  const STEP_MS = 134;
+  const lcd = $('#pk-seq-lcd'), playBtn = $('#pk-play');
+  function seqLcd(extra) {
+    if (!lcd) return;
+    lcd.textContent = extra || (playing ? (soundOn ? 'Playing · ' : 'Playing silently · flip sound on') + (soundOn ? 'step ' + (cur + 1) : '') : 'Stopped · press play');
+  }
+  function head(s) {
+    steps.forEach(row => row.forEach((b, i) => b.classList.toggle('is-head', i === s)));
+    leds.forEach((l, i) => l.classList.toggle('is-on', i === s));
+  }
+  function tick() {
+    cur = (cur + 1) % 16; head(cur);
+    if (soundOn && ctx) { const t = ctx.currentTime + .02; for (let r = 0; r < 4; r++) if (pat[r][cur]) voice(r, t, cur); }
+    if (soundOn && cur % 4 === 0) seqLcd();
+    timer = setTimeout(tick, STEP_MS);
+  }
+  function play(on) {
+    if (on === playing) return;
+    playing = on; playBtn.setAttribute('aria-pressed', String(on)); $('span', playBtn).textContent = on ? 'Stop' : 'Play';
+    clearTimeout(timer);
+    if (on) { if (soundOn && ctx && ctx.state === 'suspended') ctx.resume(); cur = -1; tick(); seqLcd(); }
+    else { head(-1); seqLcd(); }
+  }
+  playBtn.addEventListener('click', () => play(!playing));
+  $('#pk-clear').addEventListener('click', () => { pat = pat.map(r => r.map(() => 0)); paint(); seqLcd('Cleared · light some squares'); });
+  const DENS = [.3, .22, .2, .4];
+  $('#pk-shake').addEventListener('click', () => {
+    const r = rng((Date.now() & 0xffff) + 3);
+    pat = pat.map((row, ri) => row.map((_, s) => (ri === 0 && s % 4 === 0 && r() < .7) || r() < DENS[ri] ? 1 : 0)); paint(); seqLcd('Shaken · press play');
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) play(false); });
+  paint();
+
+  /* ---- order coupon ---- */
+  const coupon = $('#pk-coupon'), post = $('#pk-post'), nameIn = $('#pk-name');
+  function compose() {
+    if (!post) return;
+    const name = (nameIn.value || '').trim().slice(0, 60);
+    const on = $$('input[name="on"]:checked', coupon).map(i => i.value);
+    const items = Object.keys(FEATURES).filter(id => circled.has(id)).map(id => FEATURES[id]);
+    const lines = ['Hello Small Hours,', '', 'Please send ONE Plonk, the pocket synthesizer.'];
+    if (on.length) lines.push(`I'm on: ${on.join(' and ')}.`);
+    if (items.length) lines.push(`Circled in your catalogue: ${items.join(', ')}.`);
+    lines.push('', 'I know it is £6.99, no subscription, and out on 14 February 2027.');
+    if (name) lines.push('', `From ${name}`);
+    const subject = 'Order form: one Plonk' + (name ? ` for ${name}` : '');
+    post.href = `mailto:hi@smallhours.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  }
+  coupon.addEventListener('input', compose);
+  coupon.addEventListener('change', compose);
+  coupon.addEventListener('submit', e => e.preventDefault());
+  post.addEventListener('click', e => {
+    if (RM.matches || coupon.classList.contains('is-snipped')) return;
+    e.preventDefault();
+    coupon.style.setProperty('--cw', coupon.offsetWidth + 'px');
+    coupon.classList.add('is-snipping');
+    setTimeout(() => coupon.classList.add('is-snipped'), 900);
+    setTimeout(() => { location.href = post.href; }, 1250);
+  });
+
+  /* ---- observers: stamps once, active tab, try-me in view, cover in view ---- */
+  const tabs = $$('.pk-tab');
+  const pages = $$('section.pk-page');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: .35 });
+  $$('.pk-stamp').forEach(el => io.observe(el));
+  const pageIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    tabs.forEach(t => t.setAttribute('aria-current', String(t.getAttribute('href') === '#' + e.target.id)));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  pages.forEach(p => pageIO.observe(p));
+  new IntersectionObserver(es => es.forEach(e => { tryOn = e.isIntersecting; if (!tryOn) play(false); }), { threshold: 0 }).observe($('#pk-tryme'));
+  new IntersectionObserver(es => es.forEach(e => { coverOn = e.isIntersecting; }), { threshold: .3 }).observe($('#pk-cover'));
+
+  /* ---- screenshot / demo hooks: ?shot=spread|tryme|workshop|order&demo=1 ---- */
+  const shot = params.get('shot');
+  if (shot) doc.classList.add('pk-shot');
+  if (params.get('demo')) { circled = new Set(['osc', 'seq', 'wav']); $$('input[name="on"]')[0].checked = true; }
+  render();
+  requestAnimationFrame(drawLeaders);
+  window.addEventListener('load', () => {
+    drawLeaders();
+    if (shot) {
+      const t = document.getElementById('pk-' + shot);
+      if (t) { window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - (params.get('off') ? +params.get('off') : 0)); }
+      if (shot === 'tryme' && params.get('demo')) { head(4); }
+      if (shot === 'cover' || !t) { /* hero */ }
+    }
+    if (params.get('demo') && (!shot || shot === 'cover')) hit(0);
+  });
+})();
+</script>
+</body>
+</html>

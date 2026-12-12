@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mira Okafor · Board One: Okafor vs. The Wind</title>
+<meta name="description" content="Mira Okafor builds inspection drones for wind farms at Kestrel Lab. Competitive chess since 9, FIDE 2210. Live: Okafor vs. The Wind.">
+<meta name="color-scheme" content="dark">
+<style>
+.kw-body { margin: 0; background: #0A0C0C; }
+.kw-root {
+  --kw-void: #0A0C0C;
+  --kw-plate: #131717;
+  --kw-line: #2B3231;
+  --kw-paper: #EEE9DD;
+  --kw-ink: #0A0C0C;
+  --kw-dim: #A6ABA2;
+  --kw-paper-dim: #55574F;
+  --kw-mira: #D4FF1F;   /* White: Mira's play only */
+  --kw-wind: #FF5A26;   /* Black: the wind only */
+  --kw-display: "Avenir Next Condensed", "DIN Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+  --kw-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --kw-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --kw-glyph: var(--kw-serif), "Apple Symbols", "Segoe UI Symbol", "Cambria Math", "STIX Two Math", serif;
+  --kw-pad: clamp(18px, 4vw, 64px);
+  --kw-snap: cubic-bezier(.2, .8, .2, 1);
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  color: var(--kw-paper);
+  background: var(--kw-void);
+  font: 400 16px/1.5 var(--kw-mono);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.kw-root *, .kw-root *::before, .kw-root *::after { box-sizing: border-box; }
+.kw-root :focus-visible { outline: 3px solid var(--kw-mira); outline-offset: 3px; }
+.kw-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.kw-skip { position: fixed; left: 16px; top: -60px; z-index: 50; background: var(--kw-mira); color: var(--kw-ink); padding: 10px 14px; font: 700 14px var(--kw-mono); text-decoration: none; }
+.kw-skip:focus { top: 12px; }
+
+/* ---------- print layer ---------- */
+.kw-grain {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.is-lite .kw-grain { display: none; }
+
+/* ---------- HUD: header + eval bar ---------- */
+.kw-hud {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; gap: 18px;
+  height: 52px; padding: 0 var(--kw-pad) 0 calc(var(--kw-pad) + 14px);
+  padding-top: env(safe-area-inset-top);
+  background: rgba(10, 12, 12, .9);
+  border-bottom: 1px solid var(--kw-line);
+  font: 600 12px/1 var(--kw-mono); letter-spacing: .14em; text-transform: uppercase;
+}
+.kw-hud-mark { display: inline-flex; align-items: center; gap: 10px; color: var(--kw-paper); text-decoration: none; font: 800 20px/1 var(--kw-display); letter-spacing: .04em; }
+.kw-hud-mark svg { width: 22px; height: 22px; }
+.kw-hud-phase { color: var(--kw-dim); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kw-hud-phase b { color: var(--kw-paper); font-weight: 700; }
+.kw-hud-move { color: var(--kw-ink); background: var(--kw-mira); text-decoration: none; padding: 10px 14px; min-height: 36px; display: inline-flex; align-items: center; font-weight: 800; box-shadow: 3px 3px 0 var(--kw-paper); transition: transform .12s var(--kw-snap), box-shadow .12s; }
+.kw-hud-move:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--kw-paper); }
+
+.kw-eval { position: fixed; left: 0; top: 0; bottom: 0; width: 12px; z-index: 31; background: #1B1F1F; border-right: 1px solid var(--kw-line); pointer-events: none; }
+.kw-eval-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: var(--kw-mira); transform-origin: 50% 100%; transform: scaleY(.5); }
+.kw-eval-mid { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--kw-wind); }
+.kw-eval-glyph {
+  position: fixed; left: 0; bottom: 0; z-index: 32; pointer-events: none;
+  min-width: 34px; padding: 4px 6px 3px; text-align: center;
+  background: var(--kw-ink); color: var(--kw-mira); border: 2px solid var(--kw-mira);
+  font: 700 15px/1 var(--kw-glyph);
+  transform: translateY(-50vh);
+}
+
+/* ---------- shared type ---------- */
+.kw-kicker { margin: 0; font: 600 12px/1.3 var(--kw-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--kw-dim); }
+.kw-kicker b { color: var(--kw-mira); font-weight: 700; }
+.kw-kicker i { font-style: normal; color: var(--kw-wind); }
+.kw-h2 { margin: 6px 0 0; font: 800 clamp(52px, 8.4vw, 136px)/.84 var(--kw-display); letter-spacing: -.01em; text-transform: uppercase; color: var(--kw-paper); }
+.kw-lede { margin: 18px 0 0; max-width: 40ch; font: italic 400 clamp(19px, 1.7vw, 24px)/1.4 var(--kw-serif); color: var(--kw-paper); }
+.kw-section { position: relative; padding: clamp(64px, 7.5vw, 112px) var(--kw-pad) clamp(64px, 8vw, 120px) calc(var(--kw-pad) + 14px); scroll-margin-top: 52px; border-top: 1px solid var(--kw-line); }
+.kw-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.kw-head { grid-template-columns: 1fr; }
+.kw-head > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(24px, 4vw, 72px); align-items: end; }
+.kw-head > div > .kw-kicker { grid-column: 1 / -1; }
+.kw-head .kw-lede { justify-self: end; margin: 0 0 .3em; padding-left: 18px; border-left: 3px solid var(--kw-mira); }
+.kw-head-num { display: none; }
+
+/* buttons: square plates, hard offset shadows */
+.kw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 22px;
+  font: 800 22px/1 var(--kw-display); letter-spacing: .05em; text-transform: uppercase; text-decoration: none;
+  color: var(--kw-paper); background: var(--kw-void); border: 2px solid var(--kw-paper);
+  box-shadow: 5px 5px 0 var(--kw-paper); cursor: pointer;
+  transition: transform .12s var(--kw-snap), box-shadow .12s var(--kw-snap);
+}
+.kw-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--kw-paper); }
+.kw-btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--kw-paper); }
+.kw-btn--mira { color: var(--kw-ink); background: var(--kw-mira); border-color: var(--kw-mira); }
+.kw-btn svg { width: 18px; height: 18px; }
+
+/* ---------- boards ---------- */
+.kw-frame { display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 20px; gap: 6px; }
+.kw-ranks, .kw-files { display: grid; font: 600 11px/1 var(--kw-mono); color: var(--kw-dim); text-transform: lowercase; }
+.kw-ranks { grid-template-rows: repeat(8, 1fr); align-items: center; justify-items: center; }
+.kw-files { grid-column: 2; grid-template-columns: repeat(8, 1fr); align-items: center; justify-items: center; }
+.kw-board {
+  position: relative; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1; width: 100%;
+  background: var(--kw-paper);
+  border: 3px solid var(--kw-ink);
+  outline: 1.5px solid var(--kw-paper); outline-offset: 4px;
+}
+.kw-sq { position: relative; display: grid; place-items: center; background: var(--kw-paper); }
+.kw-sq.is-dark { background: repeating-linear-gradient(135deg, #1d1f1c 0 1.25px, transparent 1.25px 5.5px), var(--kw-paper); }
+.kw-piece { position: relative; z-index: 2; width: 92%; height: 92%; display: grid; place-items: center; will-change: transform; }
+.kw-piece svg { width: 100%; height: 100%; overflow: visible; }
+.kw-pc-body { fill: var(--kw-paper); stroke: var(--kw-ink); stroke-width: 3.6; stroke-linejoin: round; }
+.kw-pc-ink { fill: var(--kw-ink); }
+.kw-pc-rotor { fill: var(--kw-paper); stroke: var(--kw-ink); stroke-width: 2.6; }
+.kw-pc-arm { stroke: var(--kw-ink); stroke-width: 3.6; stroke-linecap: round; fill: none; }
+
+/* ---------- hero ---------- */
+.kw-hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(28px, 4vw, 80px);
+  padding: 92px var(--kw-pad) 48px calc(var(--kw-pad) + 14px);
+  overflow: hidden;
+  background:
+    radial-gradient(52vmax 46vmax at 76% 50%, rgba(238, 233, 221, .09), rgba(238, 233, 221, .025) 55%, transparent 75%),
+    var(--kw-void);
+}
+.kw-gust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.kw-gust path { fill: none; stroke: var(--kw-wind); stroke-linecap: round; }
+.kw-hero-copy { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.kw-hero-copy .kw-kicker { background: var(--kw-void); padding: 4px 0; }
+.kw-plate-w {
+  position: relative; margin-top: 18px; padding: 22px 26px 20px;
+  background: var(--kw-paper); color: var(--kw-ink);
+  box-shadow: 8px 8px 0 var(--kw-mira);
+}
+.kw-plate-w::before, .kw-plate-w::after { content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid var(--kw-ink); }
+.kw-plate-w::before { right: 8px; top: 8px; border-top-width: 2px; border-right-width: 2px; }
+.kw-plate-w::after { left: 8px; bottom: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+.kw-tab { position: absolute; left: -2px; top: -24px; padding: 6px 10px 5px; font: 700 11px/1 var(--kw-mono); letter-spacing: .2em; color: var(--kw-paper); background: var(--kw-ink); border: 2px solid var(--kw-paper); }
+.kw-name { margin: 0; font: 800 clamp(70px, 10.2vw, 158px)/.82 var(--kw-display); letter-spacing: -.012em; text-transform: uppercase; }
+.kw-name span { display: block; }
+.kw-name-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 12px 0 0; border-top: 2px solid var(--kw-ink); font: 700 13px/1.2 var(--kw-mono); letter-spacing: .1em; text-transform: uppercase; }
+.kw-name-sub span { display: inline-flex; gap: 8px; align-items: baseline; }
+.kw-name-sub em { font-style: normal; color: var(--kw-paper-dim); font-weight: 600; }
+.kw-rating { background: var(--kw-ink); color: var(--kw-mira); padding: 3px 7px 2px; }
+.kw-vsrow { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.kw-vs { font: italic 400 44px/1 var(--kw-serif); color: var(--kw-dim); background: var(--kw-void); padding: 0 4px; }
+.kw-plate-b { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; padding: 14px 18px 12px; background: var(--kw-plate); border: 2px solid var(--kw-wind); box-shadow: 6px 6px 0 var(--kw-wind); }
+.kw-plate-b .kw-tab { color: var(--kw-wind); border-color: var(--kw-wind); }
+.kw-wind-name { margin: 0; font: 800 clamp(36px, 3.6vw, 54px)/.9 var(--kw-display); color: var(--kw-wind); text-transform: uppercase; letter-spacing: .01em; }
+.kw-wind-meta { margin: 0; font: 600 12px/1.3 var(--kw-mono); letter-spacing: .14em; color: var(--kw-paper); text-transform: uppercase; }
+.kw-deck { margin: 8px 0 0; max-width: 34em; padding: 6px 10px 6px 0; background: var(--kw-void); font: italic 400 clamp(18px, 1.45vw, 21px)/1.45 var(--kw-serif); }
+.kw-ctas { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 6px; }
+
+.kw-diagram { position: relative; z-index: 1; margin: 0; justify-self: center; width: min(100%, calc(100vh - 210px), 680px); }
+.kw-stamp {
+  position: absolute; z-index: 4; display: grid; place-items: center;
+  min-width: 1.5em; padding: .08em .2em 0; background: var(--kw-ink); color: var(--kw-mira);
+  border: 3px solid var(--kw-mira); font: 800 54px/1 var(--kw-display); letter-spacing: -.04em;
+}
+.kw-diagram .kw-stamp { right: -18px; top: -30px; }
+.kw-holds {
+  position: absolute; z-index: 5; left: 64%; top: -16px; white-space: nowrap;
+  padding: 4px 6px 3px; font: 700 10.5px/1 var(--kw-mono); letter-spacing: .14em;
+  color: var(--kw-mira); background: var(--kw-ink); border: 1.5px solid var(--kw-mira);
+  transition: background-color .12s, color .12s;
+}
+.kw-holds.is-lit { background: var(--kw-mira); color: var(--kw-ink); }
+.kw-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-left: 26px; font: 600 11.5px/1.4 var(--kw-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--kw-dim); }
+.kw-caption b { color: var(--kw-paper); font-weight: 700; }
+.kw-hint { color: var(--kw-wind); }
+.kw-hint-touch { display: none; }
+.is-touch .kw-hint-touch { display: inline; }
+.is-touch .kw-hint-ptr { display: none; }
+
+/* ---------- game score ---------- */
+.kw-score-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.kw-sheet { position: relative; background: var(--kw-paper); color: var(--kw-ink); padding: 22px clamp(14px, 2vw, 26px) 18px; box-shadow: 8px 8px 0 var(--kw-mira); }
+.kw-sheet-top { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--kw-ink); margin-bottom: 14px; }
+.kw-sheet-top div { padding: 8px 10px; font: 700 12px/1.2 var(--kw-mono); letter-spacing: .1em; text-transform: uppercase; }
+.kw-sheet-top div + div { border-left: 2px solid var(--kw-ink); }
+.kw-sheet-top small { display: block; font-size: 10px; font-weight: 600; color: var(--kw-paper-dim); letter-spacing: .16em; margin-bottom: 4px; }
+.kw-sheet-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; font: 800 26px/1 var(--kw-display); letter-spacing: .04em; text-transform: uppercase; }
+.kw-sheet-title span { font: 600 11px var(--kw-mono); letter-spacing: .16em; color: var(--kw-paper-dim); }
+.kw-sheet-head, .kw-move { display: grid; grid-template-columns: 38px minmax(0, 1.55fr) 34px minmax(0, 1fr); align-items: center; }
+.kw-sheet-head { font: 700 10.5px/1 var(--kw-mono); letter-spacing: .16em; color: var(--kw-paper-dim); padding: 0 0 8px; border-bottom: 2px solid var(--kw-ink); }
+.kw-moves { margin: 0; padding: 0; list-style: none; }
+.kw-move {
+  width: 100%; min-height: 50px; padding: 8px 0; margin: 0;
+  background: transparent; color: var(--kw-ink); border: 0; border-bottom: 1px solid #b9b3a5;
+  text-align: left; cursor: pointer; font: inherit;
+  transition: background-color .16s var(--kw-snap);
+}
+.kw-move:hover { background: #e2dccd; }
+.kw-move-n { font: 700 14px var(--kw-mono); padding-left: 6px; }
+.kw-move-w { font: 700 18px/1.2 var(--kw-display); letter-spacing: .02em; text-transform: uppercase; padding-right: 8px; }
+.kw-move-g { font: 700 17px/1 var(--kw-glyph); }
+.kw-move-b { font: 500 12.5px/1.3 var(--kw-mono); color: var(--kw-paper-dim); padding-right: 8px; }
+.kw-move[aria-current="true"] { background: var(--kw-ink); color: var(--kw-paper); }
+.kw-move[aria-current="true"] .kw-move-g { color: var(--kw-mira); }
+.kw-move[aria-current="true"] .kw-move-b { color: var(--kw-wind); }
+.kw-sheet-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; font: 700 12px/1.4 var(--kw-mono); letter-spacing: .12em; text-transform: uppercase; }
+.kw-sheet-foot b { font: 800 30px/1 var(--kw-display); }
+.kw-sheet-foot em { font: italic 400 15px/1.3 var(--kw-serif); letter-spacing: 0; text-transform: none; color: var(--kw-paper-dim); }
+
+.kw-annot { position: sticky; top: 84px; background: var(--kw-plate); border: 1px solid var(--kw-line); padding: clamp(20px, 2.4vw, 34px); }
+.kw-annot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.kw-annot-glyph { font: 700 clamp(96px, 10vw, 150px)/.8 var(--kw-glyph); color: var(--kw-mira); min-height: .85em; }
+.kw-annot-count { font: 700 12px/1.4 var(--kw-mono); letter-spacing: .16em; color: var(--kw-dim); text-align: right; }
+.kw-annot-count b { display: block; font: 800 46px/1 var(--kw-display); color: var(--kw-paper); letter-spacing: 0; }
+.kw-annot-move { margin: 18px 0 0; font: 800 clamp(30px, 2.8vw, 42px)/.95 var(--kw-display); text-transform: uppercase; }
+.kw-annot-reply { margin: 12px 0 0; font: 600 13px/1.4 var(--kw-mono); letter-spacing: .08em; color: var(--kw-wind); text-transform: uppercase; }
+.kw-annot-text { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--kw-line); font: italic 400 clamp(19px, 1.6vw, 23px)/1.45 var(--kw-serif); min-height: 5.8em; }
+.kw-annot-nav { display: flex; gap: 10px; margin-top: 20px; }
+.kw-navbtn { min-width: 52px; min-height: 48px; display: grid; place-items: center; background: var(--kw-void); color: var(--kw-paper); border: 2px solid var(--kw-paper); cursor: pointer; font: 700 15px var(--kw-mono); transition: transform .1s var(--kw-snap); }
+.kw-navbtn:hover { background: var(--kw-paper); color: var(--kw-ink); }
+.kw-navbtn:active { transform: translateY(2px); }
+.kw-navbtn:disabled { opacity: .35; cursor: default; background: var(--kw-void); color: var(--kw-paper); }
+.kw-annot-keys { margin: 14px 0 0; font: 600 11px/1.4 var(--kw-mono); letter-spacing: .12em; color: var(--kw-dim); text-transform: uppercase; }
+.kw-annot-keys kbd { font: inherit; border: 1px solid var(--kw-dim); padding: 1px 5px; }
+
+/* ---------- pieces ---------- */
+.kw-pieces-grid { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.25fr) minmax(280px, .9fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.kw-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--kw-line); }
+.kw-tabbtn {
+  position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 4px 14px; align-items: center;
+  width: 100%; min-height: 84px; padding: 12px 10px 12px 14px; margin: 0;
+  background: transparent; color: var(--kw-paper); border: 0; border-bottom: 1px solid var(--kw-line);
+  text-align: left; cursor: pointer; font: inherit;
+  transition: background-color .16s var(--kw-snap);
+}
+.kw-tabbtn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--kw-mira); transform: scaleY(0); transform-origin: 50% 0; transition: transform .18s var(--kw-snap); }
+.kw-tabbtn:hover { background: var(--kw-plate); }
+.kw-tabbtn[aria-selected="true"] { background: var(--kw-plate); }
+.kw-tabbtn[aria-selected="true"]::before { transform: scaleY(1); }
+.kw-tabbtn[data-id="gustmap"]::before { background: var(--kw-wind); }
+.kw-tab-ico { grid-row: span 2; width: 58px; height: 58px; display: grid; place-items: center; background: var(--kw-paper); border: 2px solid var(--kw-ink); outline: 1px solid var(--kw-line); }
+.kw-tab-ico svg { width: 50px; height: 50px; overflow: visible; }
+.kw-tab-name { font: 800 30px/.9 var(--kw-display); text-transform: uppercase; letter-spacing: .01em; }
+.kw-tabbtn[aria-selected="true"] .kw-tab-name { color: var(--kw-mira); }
+.kw-tabbtn[data-id="gustmap"][aria-selected="true"] .kw-tab-name { color: var(--kw-wind); }
+.kw-tab-role { font: 600 11.5px/1.3 var(--kw-mono); letter-spacing: .1em; color: var(--kw-dim); text-transform: uppercase; }
+.kw-tabs-note { margin: 16px 0 0; font: italic 400 17px/1.45 var(--kw-serif); color: var(--kw-dim); }
+
+.kw-mark { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+.kw-dot { width: 30%; height: 30%; border-radius: 50%; background: var(--kw-mira); border: 2.5px solid var(--kw-ink); }
+.kw-ring { position: absolute; inset: 4px; border: 4px solid var(--kw-ink); box-shadow: inset 0 0 0 4px var(--kw-mira); }
+.kw-pend { position: absolute; inset: 6px; border: 2.5px dashed var(--kw-ink); display: grid; place-items: center; font: 800 12px/1 var(--kw-mono); color: var(--kw-ink); background: rgba(238, 233, 221, .85); }
+.kw-arrow { width: 70%; height: 70%; overflow: visible; }
+.kw-arrow path { fill: none; stroke: var(--kw-wind); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.kw-arrow .kw-arrow-shadow { stroke: var(--kw-ink); stroke-width: 11; }
+.kw-board.is-engine .kw-piece { opacity: .45; }
+.kw-pieces-board .kw-mark { animation: kw-place .2s var(--kw-snap) both; }
+.kw-pieces-board .kw-mark:nth-child(odd) { animation-delay: .03s; }
+
+.kw-profile { position: relative; background: var(--kw-plate); border-top: 6px solid var(--kw-mira); padding: 22px 22px 20px; }
+.kw-profile.is-wind { border-top-color: var(--kw-wind); }
+.kw-profile .kw-stamp { position: static; display: inline-grid; font-size: 46px; }
+.kw-profile.is-wind .kw-stamp { color: var(--kw-wind); border-color: var(--kw-wind); }
+.kw-prof-kick { margin: 16px 0 0; font: 700 12px/1 var(--kw-mono); letter-spacing: .2em; color: var(--kw-dim); text-transform: uppercase; }
+.kw-prof-name { margin: 6px 0 0; font: 800 clamp(44px, 4vw, 60px)/.86 var(--kw-display); text-transform: uppercase; }
+.kw-prof-line { margin: 12px 0 0; font: italic 400 20px/1.4 var(--kw-serif); }
+.kw-prof-facts { margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--kw-line); }
+.kw-prof-facts dt, .kw-prof-facts dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--kw-line); }
+.kw-prof-facts dt { font: 600 11px/1.5 var(--kw-mono); letter-spacing: .16em; color: var(--kw-dim); padding-right: 16px; text-transform: uppercase; }
+.kw-prof-facts dd { font: 700 14.5px/1.4 var(--kw-mono); text-align: right; }
+.kw-prof-facts dd b { font: 800 26px/1 var(--kw-display); letter-spacing: .02em; }
+
+/* ---------- crosstable ---------- */
+.kw-cross-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+.kw-big {
+  margin: 0; font: 800 clamp(120px, 17vw, 270px)/.8 var(--kw-display); letter-spacing: -.02em;
+  color: var(--kw-paper);
+  background: repeating-linear-gradient(135deg, var(--kw-paper) 0 2px, transparent 2px 7px);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px var(--kw-paper);
+}
+.kw-big-cap { margin: 14px 0 0; font: 700 13px/1.5 var(--kw-mono); letter-spacing: .16em; text-transform: uppercase; }
+.kw-big-cap b { color: var(--kw-mira); }
+.kw-cross-note { margin: 22px 0 0; max-width: 30ch; font: italic 400 20px/1.45 var(--kw-serif); color: var(--kw-paper); }
+.kw-table { width: 100%; border-collapse: collapse; }
+.kw-table th { padding: 0 0 10px; font: 700 10.5px/1 var(--kw-mono); letter-spacing: .18em; color: var(--kw-dim); text-align: left; border-bottom: 2px solid var(--kw-paper); }
+.kw-table th:last-child, .kw-table td:last-child { text-align: right; }
+.kw-table td { padding: 13px 0; border-bottom: 1px solid var(--kw-line); vertical-align: baseline; }
+.kw-tr { transition: background-color .14s; }
+.kw-tr:hover { background: var(--kw-plate); }
+.kw-td-n { width: 44px; font: 700 13px var(--kw-mono); color: var(--kw-dim); padding-left: 6px !important; }
+.kw-td-e { font: 700 clamp(18px, 1.6vw, 23px)/1.15 var(--kw-display); text-transform: uppercase; letter-spacing: .03em; padding-right: 16px !important; }
+.kw-td-e small { display: block; margin-top: 3px; font: 600 11px/1.3 var(--kw-mono); letter-spacing: .1em; color: var(--kw-dim); text-transform: uppercase; }
+.kw-td-r { font: 700 clamp(26px, 2.6vw, 38px)/1 var(--kw-mono); white-space: nowrap; padding-right: 6px !important; }
+.kw-td-r span { font-size: .45em; color: var(--kw-dim); margin-left: 4px; letter-spacing: .06em; }
+.kw-tr:hover .kw-td-r { color: var(--kw-mira); }
+.kw-tr--wind td { border-bottom: 0; border-top: 2px solid var(--kw-wind); }
+.kw-tr--wind .kw-td-e, .kw-tr--wind .kw-td-n { color: var(--kw-wind); }
+.kw-tr--wind .kw-td-r { font: 700 13px/1.4 var(--kw-mono); letter-spacing: .12em; color: var(--kw-wind); text-transform: uppercase; white-space: normal; }
+.kw-tr--wind:hover .kw-td-r { color: var(--kw-wind); }
+
+/* ---------- clock ---------- */
+.kw-clock-sec { padding-bottom: 60px; background: radial-gradient(70vmax 40vmax at 50% 100%, rgba(212, 255, 31, .07), transparent 70%), var(--kw-void); }
+.kw-clock-wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+.kw-device { position: relative; margin-top: 54px; padding: 52px 26px 26px; background: #161B1B; border: 2px solid var(--kw-line); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05); }
+.kw-device-faces { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kw-face { position: relative; background: var(--kw-paper); color: var(--kw-ink); border: 3px solid var(--kw-ink); outline: 1.5px solid var(--kw-paper); outline-offset: 4px; padding: 14px 16px 16px; }
+.kw-face-who { display: flex; justify-content: space-between; gap: 8px; font: 700 11.5px/1.2 var(--kw-mono); letter-spacing: .16em; text-transform: uppercase; }
+.kw-face-who em { font-style: normal; color: var(--kw-paper-dim); }
+.kw-face-time { display: block; margin-top: 10px; font: 700 clamp(48px, 6vw, 92px)/1 var(--kw-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kw-face-state { display: block; margin-top: 8px; font: 600 11px/1.35 var(--kw-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--kw-paper-dim); }
+.kw-face--you { box-shadow: 8px 8px 0 var(--kw-mira); }
+.kw-plunger-l { position: absolute; left: calc(25% - 45px); top: -12px; width: 90px; height: 12px; background: #2a302f; border: 2px solid var(--kw-line); border-bottom: 0; }
+.kw-plunger {
+  position: absolute; right: calc(25% - 75px); top: -56px; width: 150px; height: 58px;
+  display: grid; place-items: center;
+  background: var(--kw-mira); color: var(--kw-ink); border: 3px solid var(--kw-ink);
+  box-shadow: 0 8px 0 #7f9a10, 0 8px 0 3px var(--kw-ink);
+  font: 800 19px/1 var(--kw-display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  transition: transform .08s var(--kw-snap), box-shadow .08s var(--kw-snap);
+}
+.kw-plunger:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #7f9a10, 0 10px 0 3px var(--kw-ink); }
+.kw-plunger:active, .kw-plunger.is-down { transform: translateY(7px); box-shadow: 0 1px 0 #7f9a10, 0 1px 0 3px var(--kw-ink); }
+.kw-device-brand { position: absolute; left: 26px; top: 20px; right: 26px; font: 700 11px/1 var(--kw-mono); letter-spacing: .24em; color: var(--kw-dim); }
+.kw-offers { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
+.kw-offers legend { padding: 0; margin-bottom: 12px; font: 700 12px/1 var(--kw-mono); letter-spacing: .2em; color: var(--kw-dim); text-transform: uppercase; }
+.kw-offer { display: block; cursor: pointer; }
+.kw-offer input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kw-offer-face { display: grid; grid-template-columns: 64px 1fr; gap: 2px 14px; align-items: center; min-height: 64px; padding: 10px 14px; background: var(--kw-plate); border: 2px solid var(--kw-line); transition: transform .12s var(--kw-snap), box-shadow .12s var(--kw-snap), border-color .12s; }
+.kw-offer:hover .kw-offer-face { border-color: var(--kw-dim); }
+.kw-offer input:checked + .kw-offer-face { border-color: var(--kw-mira); box-shadow: 5px 5px 0 var(--kw-mira); transform: translate(-2px, -2px); }
+.kw-offer input:focus-visible + .kw-offer-face { outline: 3px solid var(--kw-mira); outline-offset: 3px; }
+.kw-offer-g { grid-row: span 2; font: 700 30px/1 var(--kw-glyph); color: var(--kw-mira); text-align: center; }
+.kw-offer-t { font: 800 24px/1 var(--kw-display); text-transform: uppercase; letter-spacing: .03em; }
+.kw-offer-d { font: 600 12px/1.35 var(--kw-mono); color: var(--kw-dim); letter-spacing: .04em; }
+.kw-compose { margin: 22px 0 0; padding: 14px 0 0; border-top: 1px solid var(--kw-line); font: 600 13px/1.6 var(--kw-mono); color: var(--kw-dim); word-break: break-word; }
+.kw-compose b { color: var(--kw-paper); }
+.kw-compose a { color: var(--kw-mira); text-underline-offset: 3px; }
+.kw-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px var(--kw-pad) calc(22px + env(safe-area-inset-bottom)) calc(var(--kw-pad) + 14px); border-top: 1px solid var(--kw-line); font: 600 11.5px/1.5 var(--kw-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--kw-dim); }
+
+/* ---------- motion (finite; only on screen) ---------- */
+@keyframes kw-stamp { 0% { transform: scale(1.35); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes kw-place { 0% { transform: translateY(-6px); opacity: 0; } 70% { transform: translateY(1px); opacity: 1; } 100% { transform: none; } }
+.kw-anim-stamp { animation: kw-stamp .14s var(--kw-snap) both; }
+.kw-diagram.is-onscreen .kw-stamp { animation: kw-stamp .14s var(--kw-snap) both; }
+.kw-hero.is-onscreen .kw-name { animation: kw-place .2s var(--kw-snap) both; }
+
+/* ---------- layout breakpoints ---------- */
+@media (max-width: 1180px) {
+  .kw-pieces-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kw-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; gap: 8px; }
+  .kw-tabbtn { border: 1px solid var(--kw-line); grid-template-columns: 1fr; justify-items: start; }
+  .kw-tab-ico { grid-row: auto; }
+  .kw-tabs-note { display: none; }
+}
+@media (max-width: 900px) {
+  .kw-hero { grid-template-columns: 1fr; padding-top: 80px; gap: 40px; }
+  .kw-diagram { width: min(100%, 560px); justify-self: start; }
+  .kw-score-grid, .kw-cross-grid, .kw-clock-wrap { grid-template-columns: 1fr; }
+  .kw-annot { position: relative; top: 0; }
+  .kw-head > div { grid-template-columns: 1fr; }
+  .kw-head .kw-lede { justify-self: start; margin-top: 16px; }
+}
+@media (max-width: 640px) {
+  .kw-hud { gap: 10px; height: 48px; padding-left: calc(var(--kw-pad) + 8px); }
+  .kw-hud-mark span { display: none; }
+  .kw-hud-phase { font-size: 10.5px; letter-spacing: .1em; }
+  .kw-hud-move { padding: 8px 10px; font-size: 11px; }
+  .kw-eval { width: 6px; }
+  .kw-eval-glyph { min-width: 26px; font-size: 12px; padding: 3px 4px 2px; }
+  .kw-hero, .kw-section, .kw-foot { padding-left: calc(var(--kw-pad) + 8px); }
+  .kw-hero { padding-top: 70px; gap: 34px; }
+  .kw-hero-copy { gap: 12px; }
+  .kw-plate-w { padding: 18px 16px 14px; box-shadow: 6px 6px 0 var(--kw-mira); width: calc(100% - 6px); }
+  .kw-name { font-size: clamp(64px, 23vw, 96px); }
+  .kw-name-sub { font-size: 11.5px; gap: 6px 12px; }
+  .kw-vs { font-size: 30px; }
+  .kw-plate-b { box-shadow: 5px 5px 0 var(--kw-wind); }
+  .kw-deck { font-size: 18px; }
+  .kw-btn { font-size: 17px; min-height: 48px; padding: 0 13px; box-shadow: 4px 4px 0 var(--kw-paper); }
+  .kw-btn--mira { box-shadow: 4px 4px 0 var(--kw-paper); }
+  .kw-ctas { gap: 12px; flex-wrap: nowrap; }
+  .kw-hud-pre { display: none; }
+  .kw-tabs { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--kw-line); }
+  .kw-tabbtn { border: 0; border-bottom: 1px solid var(--kw-line); grid-template-columns: 58px minmax(0, 1fr); min-height: 76px; }
+  .kw-tab-ico { grid-row: span 2; }
+  .kw-diagram .kw-stamp { right: -4px; top: -26px; font-size: 40px; }
+  .kw-head > div { grid-template-columns: 1fr; }
+  .kw-head .kw-lede { justify-self: start; margin-top: 16px; }
+  .kw-sheet-head, .kw-move { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .kw-move-b, .kw-sheet-head span:last-child { grid-column: 2 / 4; }
+  .kw-move-b { padding-top: 4px; }
+  .kw-sheet-head span:last-child { display: none; }
+  .kw-pieces-grid { grid-template-columns: 1fr; }
+  .kw-tab-name { font-size: 24px; }
+  .kw-device { padding: 46px 14px 16px; }
+  .kw-device-faces { gap: 14px; }
+  .kw-face { padding: 10px 10px 12px; }
+  .kw-face-who em { display: none; }
+  .kw-plunger { width: 128px; height: 52px; top: -50px; right: calc(25% - 64px); font-size: 16px; }
+  .kw-plunger-l { left: calc(25% - 35px); width: 70px; }
+  .kw-td-r { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-root *, .kw-root *::before, .kw-root *::after { animation: none !important; transition: none !important; }
+}
+.kw-still .kw-root *, .kw-still .kw-root *::before, .kw-still .kw-root *::after { animation: none !important; transition: none !important; }
+</style>
+</head>
+<body class="kw-body">
+<main class="kw-root" id="kw-root">
+  <a class="kw-skip" href="#kw-score">Skip to the game score</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Pieces drawn for this page: plain geometric silhouettes with drone rotor arms. -->
+      <symbol id="kw-p-knight" viewBox="0 0 100 100">
+        <path class="kw-pc-arm" d="M58 24 L84 13 M34 25 L14 15"/>
+        <ellipse class="kw-pc-rotor" cx="85" cy="12" rx="12" ry="3.4"/>
+        <ellipse class="kw-pc-rotor" cx="13" cy="14" rx="12" ry="3.4"/>
+        <path class="kw-pc-body" d="M30 82 C29 68 35 60 42 53 C36 54 31 52 26 55 L19 56 C14 55 13 50 16 46 L25 33 C27 28 31 24 36 22 L39 12 L45 20 C61 22 71 34 72 52 C73 64 69 72 70 82 Z"/>
+        <circle class="kw-pc-ink" cx="37" cy="32" r="2.6"/>
+        <path class="kw-pc-arm" d="M47 26 C55 30 60 38 61 48" style="stroke-width:2.4"/>
+        <rect class="kw-pc-body" x="22" y="81" width="56" height="10"/>
+      </symbol>
+      <symbol id="kw-p-rook" viewBox="0 0 100 100">
+        <path class="kw-pc-arm" d="M30 30 L11 22 M70 30 L89 22"/>
+        <ellipse class="kw-pc-rotor" cx="10" cy="21" rx="12" ry="3.4"/>
+        <ellipse class="kw-pc-rotor" cx="90" cy="21" rx="12" ry="3.4"/>
+        <path class="kw-pc-body" d="M34 80 L37 49 H63 L66 80 Z"/>
+        <path class="kw-pc-body" d="M29 49 V23 H38 V30 H45 V23 H55 V30 H62 V23 H71 V49 Z"/>
+        <path class="kw-pc-arm" d="M36 60 H64 M35 70 H65" style="stroke-width:2.4"/>
+        <rect class="kw-pc-body" x="22" y="80" width="56" height="11"/>
+      </symbol>
+      <symbol id="kw-p-pawn" viewBox="0 0 100 100">
+        <path class="kw-pc-arm" d="M40 30 L15 22 M60 30 L85 22"/>
+        <ellipse class="kw-pc-rotor" cx="14" cy="21" rx="12" ry="3.4"/>
+        <ellipse class="kw-pc-rotor" cx="86" cy="21" rx="12" ry="3.4"/>
+        <path class="kw-pc-body" d="M40 50 H60 C58 60 63 70 70 80 H30 C37 70 42 60 40 50 Z"/>
+        <rect class="kw-pc-body" x="36" y="45" width="28" height="7" rx="1"/>
+        <circle class="kw-pc-body" cx="50" cy="32" r="12.5"/>
+        <rect class="kw-pc-body" x="24" y="80" width="52" height="11"/>
+      </symbol>
+      <symbol id="kw-p-engine" viewBox="0 0 100 100">
+        <path d="M8 30 C30 22 46 40 70 30 M8 52 C30 44 50 62 80 50 M8 74 C30 66 46 84 70 74" fill="none" stroke="#0A0C0C" stroke-width="11" stroke-linecap="round"/>
+        <path d="M8 30 C30 22 46 40 70 30 M8 52 C30 44 50 62 80 50 M8 74 C30 66 46 84 70 74" fill="none" stroke="#FF5A26" stroke-width="6" stroke-linecap="round"/>
+        <path d="M70 40 L86 50 L70 60" fill="none" stroke="#0A0C0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="kw-grain" aria-hidden="true"></div>
+  <div class="kw-eval" aria-hidden="true"><span class="kw-eval-fill" id="kw-eval-fill"></span><span class="kw-eval-mid"></span></div>
+  <span class="kw-eval-glyph" id="kw-eval-glyph" aria-hidden="true">=</span>
+
+  <header class="kw-hud">
+    <a class="kw-hud-mark" href="#kw-hero" aria-label="Board One, back to the top"><svg aria-hidden="true"><use href="#kw-p-pawn"/></svg><span>BOARD ONE</span></a>
+    <p class="kw-hud-phase" id="kw-phase" aria-live="off"><span class="kw-hud-pre">ON THE BOARD · </span><b>THE BROADCAST</b></p>
+    <a class="kw-hud-move" href="#kw-clock">Your move ▸</a>
+  </header>
+
+  <section class="kw-hero" id="kw-hero" data-os aria-label="Mira Okafor versus the wind">
+    <svg class="kw-gust" id="kw-gust" aria-hidden="true"><g id="kw-gust-lines"></g></svg>
+    <div class="kw-hero-copy">
+      <p class="kw-kicker"><b>BOARD ONE</b> · ROUND ∞ · LIVE FROM THE WIND FARM</p>
+      <div class="kw-plate-w">
+        <span class="kw-tab">WHITE</span>
+        <h1 class="kw-name"><span>Mira</span><span>Okafor</span></h1>
+        <p class="kw-name-sub">
+          <span><em>RTG</em><span class="kw-rating">2210 FIDE</span></span>
+          <span><em>CLUB</em>KESTREL LAB</span>
+          <span><em>PIECES</em>3 IN SERVICE</span>
+        </p>
+      </div>
+      <div class="kw-vsrow">
+        <span class="kw-vs" aria-hidden="true">vs.</span>
+        <div class="kw-plate-b">
+          <span class="kw-tab">BLACK</span>
+          <p class="kw-wind-name">The Wind</p>
+          <p class="kw-wind-meta">Unrated · No pieces · Never resigns</p>
+        </div>
+      </div>
+      <p class="kw-deck">Competitive chess since she was 9. Now she builds the drones that inspect wind farms, and every one of them is a move against the same opponent. The wind is to play. It always is.</p>
+      <div class="kw-ctas">
+        <a class="kw-btn kw-btn--mira" href="#kw-score">Replay the game</a>
+        <a class="kw-btn" href="#kw-pieces">Meet the pieces</a>
+      </div>
+    </div>
+
+    <figure class="kw-diagram" id="kw-diagram" data-os>
+      <div class="kw-frame">
+        <div class="kw-ranks" aria-hidden="true"></div>
+        <div class="kw-board" id="kw-hero-board" role="img" aria-label="Diagram: White's knight Kestrel S on f3, rook Kestrel L on b1, passed pawn Hover-9 on e7. Black has no pieces; the wind blows across the board."></div>
+        <div class="kw-files" aria-hidden="true"></div>
+      </div>
+      <span class="kw-stamp" aria-hidden="true">!!</span>
+      <figcaption class="kw-caption">
+        <span><b>DIAGRAM 1</b> · WHITE HOLDS · BLACK TO GUST</span>
+        <span class="kw-hint"><span class="kw-hint-ptr">MOVE THE POINTER TO GUST</span><span class="kw-hint-touch">TAP TO GUST</span></span>
+        <span style="flex-basis:100%">Nf3 KESTREL S · Rb1 KESTREL L · e7 HOVER-9</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="kw-section" id="kw-score" aria-labelledby="kw-score-h">
+    <header class="kw-head">
+      <div>
+        <p class="kw-kicker"><b>MOVES 1–8</b> · CAREER, ANNOTATED</p>
+        <h2 class="kw-h2" id="kw-score-h">The game score</h2>
+        <p class="kw-lede">Eight moves, one opponent. Pick a move, or use the arrow keys; the annotator has opinions.</p>
+      </div>
+      <span class="kw-head-num" aria-hidden="true">1.</span>
+    </header>
+    <div class="kw-score-grid">
+      <div class="kw-sheet">
+        <p class="kw-sheet-title">Scoresheet <span>BOARD ONE · ROUND ∞</span></p>
+        <div class="kw-sheet-top">
+          <div><small>WHITE</small>OKAFOR, M.</div>
+          <div><small>BLACK</small>THE WIND</div>
+        </div>
+        <div class="kw-sheet-head" aria-hidden="true"><span>NO</span><span>WHITE</span><span></span><span>BLACK</span></div>
+        <ol class="kw-moves" id="kw-moves" aria-label="Moves"></ol>
+        <p class="kw-sheet-foot"><span>RESULT <b>*</b> GAME IN PROGRESS</span><em>Annotator's note: moves 4–8 may transpose.</em></p>
+      </div>
+      <aside class="kw-annot" aria-live="polite" aria-label="Annotation">
+        <div class="kw-annot-top">
+          <span class="kw-annot-glyph" id="kw-annot-glyph" aria-hidden="true">!</span>
+          <span class="kw-annot-count">MOVE<b id="kw-annot-count">1 / 8</b></span>
+        </div>
+        <p class="kw-annot-move" id="kw-annot-move"></p>
+        <p class="kw-annot-reply" id="kw-annot-reply"></p>
+        <p class="kw-annot-text" id="kw-annot-text"></p>
+        <div class="kw-annot-nav">
+          <button class="kw-navbtn" type="button" data-nav="first" aria-label="First move">|◂</button>
+          <button class="kw-navbtn" type="button" data-nav="prev" aria-label="Previous move">◂</button>
+          <button class="kw-navbtn" type="button" data-nav="next" aria-label="Next move">▸</button>
+          <button class="kw-navbtn" type="button" data-nav="last" aria-label="Last move">▸|</button>
+        </div>
+        <p class="kw-annot-keys"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Home</kbd> <kbd>End</kbd> jump</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="kw-section" id="kw-pieces" aria-labelledby="kw-pieces-h">
+    <header class="kw-head">
+      <div>
+        <p class="kw-kicker"><b>3 IN SERVICE</b> + <i>1 ENGINE</i> · PROJECTS</p>
+        <h2 class="kw-h2" id="kw-pieces-h">The pieces</h2>
+        <p class="kw-lede">Every drone at Kestrel Lab plays a role on the board. Pick one to see where it can go.</p>
+      </div>
+      <span class="kw-head-num" aria-hidden="true">2.</span>
+    </header>
+    <div class="kw-pieces-grid">
+      <div>
+        <div class="kw-tabs" id="kw-tabs" role="tablist" aria-label="Pieces"></div>
+        <p class="kw-tabs-note">Black has no pieces. It has weather. Gustmap draws it.</p>
+      </div>
+      <div class="kw-frame">
+        <div class="kw-ranks" aria-hidden="true"></div>
+        <div class="kw-board kw-pieces-board" id="kw-pieces-board" aria-hidden="true"></div>
+        <div class="kw-files" aria-hidden="true"></div>
+      </div>
+      <div class="kw-profile" id="kw-profile" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="kw-section" id="kw-cross" aria-labelledby="kw-cross-h">
+    <header class="kw-head">
+      <div>
+        <p class="kw-kicker"><b>EVERY NUMBER</b> · ALL OF THEM REAL</p>
+        <h2 class="kw-h2" id="kw-cross-h">Crosstable</h2>
+      </div>
+      <span class="kw-head-num" aria-hidden="true">3.</span>
+    </header>
+    <div class="kw-cross-grid">
+      <div>
+        <p class="kw-big" aria-hidden="true">2210</p>
+        <p class="kw-big-cap"><b>FIDE RATING</b> · OKAFOR, M. · WHITE</p>
+        <p class="kw-cross-note">Reached the hard way, one rated game at a time, starting at 9. The drones were built with the same patience.</p>
+      </div>
+      <table class="kw-table">
+        <caption class="kw-vh">Mira Okafor's numbers</caption>
+        <thead><tr><th scope="col">NO</th><th scope="col">ENTRY</th><th scope="col">RESULT</th></tr></thead>
+        <tbody id="kw-cross-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-section kw-clock-sec" id="kw-clock" aria-labelledby="kw-clock-h">
+    <header class="kw-head">
+      <div>
+        <p class="kw-kicker"><b>HER CLOCK IS STOPPED</b> · CONTACT</p>
+        <h2 class="kw-h2" id="kw-clock-h">Your move.</h2>
+        <p class="kw-lede">She has moved. Your clock is running. Choose an offer and press your side.</p>
+      </div>
+      <span class="kw-head-num" aria-hidden="true">*</span>
+    </header>
+    <div class="kw-clock-wrap">
+      <div class="kw-device" id="kw-device">
+        <span class="kw-device-brand">BOARD ONE · GAME CLOCK</span>
+        <span class="kw-plunger-l" aria-hidden="true"></span>
+        <button class="kw-plunger" id="kw-plunger" type="button">Press ▸ send</button>
+        <div class="kw-device-faces">
+          <div class="kw-face">
+            <span class="kw-face-who">OKAFOR <em>WHITE</em></span>
+            <span class="kw-face-time" aria-label="Her clock: stopped">—:—</span>
+            <span class="kw-face-state">Stopped · she has moved</span>
+          </div>
+          <div class="kw-face kw-face--you">
+            <span class="kw-face-who">YOU <em>TO MOVE</em></span>
+            <span class="kw-face-time" id="kw-you-time" role="timer" aria-label="Your clock">0:00</span>
+            <span class="kw-face-state" id="kw-you-state">Running while you read</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <fieldset class="kw-offers" id="kw-offers">
+          <legend>Your offer</legend>
+        </fieldset>
+        <p class="kw-compose" id="kw-compose"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="kw-foot">
+    <span>Board One · Mira Okafor · Kestrel Lab</span>
+    <span>Result * · game in progress</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- all content lives here; sections only reshape it ---------- */
+  const D = {
+    name: 'Mira Okafor',
+    email: 'hello@kestrel.example',
+    pieces: [
+      { id: 'kestrel-s', name: 'Kestrel S', role: 'The knight', sym: 'knight', sq: 'f3', glyph: '!',
+        roleLine: 'Blade crack detection',
+        line: 'Jumps the gap the wind leaves and reads every blade it passes.',
+        facts: [['Job', 'Blade crack detection'], ['Aloft', '<b>40</b> min'], ['Status', 'In service'], ['Square', 'f3']] },
+      { id: 'kestrel-l', name: 'Kestrel L', role: 'The rook', sym: 'rook', sq: 'b1', glyph: '!',
+        roleLine: 'Tower climbing inspection',
+        line: 'A rook is a tower. This one climbs them.',
+        facts: [['Job', 'Tower climbing inspection'], ['Status', 'In service'], ['Square', 'b1'], ['Plays', 'The whole file']] },
+      { id: 'hover-9', name: 'Hover-9', role: 'The passed pawn', sym: 'pawn', sq: 'e7', glyph: 'N',
+        roleLine: 'Experimental · holds in gusts',
+        line: 'Black throws a gust. The pawn does not move a square.',
+        facts: [['Holds in', '<b>60</b> km/h gusts'], ['Status', 'Experimental, in service'], ['Square', 'e7'], ['Promotion', 'Pending']] },
+      { id: 'gustmap', name: 'Gustmap', role: 'The engine', sym: 'engine', sq: null, glyph: '∞',
+        roleLine: 'Open-source wind field simulator',
+        line: '∞ means "unclear". The wind is unclear until Gustmap reads it.',
+        facts: [['Kind', 'Wind field simulator'], ['Licence', 'Open source'], ['Stars', '<b>1.2k</b> on GitHub'], ['Plays for', 'Anyone']] }
+    ],
+    moves: [
+      { w: 'Sits at her first competitive board, aged 9', g: '!', b: '… not yet seated',
+        c: 'Early development. The opponent hasn’t noticed her yet. It will.' },
+      { w: 'Controls engineer at a turbine maker, 4 years', g: '!', b: '… gusts at the nacelle',
+        c: 'Deep preparation: four years learning how a turbine answers the wind, from the inside of the machine.' },
+      { w: 'Founds Kestrel Lab', g: '!!', b: '… crosswind',
+        c: 'The controls engineer stops controlling the turbine and starts flying at it. Black has no prepared reply.' },
+      { w: 'Kestrel S: blade crack detection, 40 min aloft', g: '!', b: '… turbulence off the blade',
+        c: 'Develops the knight. Forty minutes in the air, reading blades for cracks the wind put there.' },
+      { w: 'Kestrel L climbs the tower', g: '!', b: '… shear up the tower',
+        c: 'Rook to the open file, and straight up it. Black cannot get behind a piece that is holding on to the tower.' },
+      { w: 'Hover-9 holds position in 60 km/h gusts', g: 'N', b: '… 60 km/h gust ?',
+        c: 'A novelty. Black throws a 60 km/h gust and the pawn stays on its square. Experimental, and already in service.' },
+      { w: 'Gustmap: open-sources the wind field', g: '!!', b: '… is now simulated',
+        c: 'Publishes the opponent’s whole repertoire. 1.2k stars on GitHub: anyone can prepare against the wind now.' },
+      { w: '2 conference talks, 5 posts on flying in high wind', g: '!', b: '…',
+        c: 'Annotates her own games in public. The wind has never written anything down.' }
+    ],
+    cross: [
+      ['FIDE rating', 'Competitive chess', '2210', ''],
+      ['Playing competitively since', 'Age', '9', ''],
+      ['Controls engineer', 'At a turbine maker', '4', 'yrs'],
+      ['Drones in service', 'Kestrel S · Kestrel L · Hover-9', '3', ''],
+      ['Kestrel S flight time', 'Blade crack detection', '40', 'min'],
+      ['Hover-9 holds position in', 'Gusts, experimental', '60', 'km/h'],
+      ['Gustmap stars', 'Open source, GitHub', '1.2k', ''],
+      ['Conference talks', 'Autonomous flight', '2', ''],
+      ['Posts written', 'Autonomous flight in high wind', '5', '']
+    ],
+    offers: [
+      { id: 'draw', g: '½', t: 'Offer a draw', d: 'Let’s build something together', subject: 'Offer a draw: let’s build something together' },
+      { id: 'challenge', g: '!?', t: 'Challenge', d: 'An inspection job for my wind farm', subject: 'Challenge: an inspection job for my wind farm' },
+      { id: 'analyse', g: '∞', t: 'Analyse', d: 'Gustmap, the wind field simulator', subject: 'Analysis: Gustmap' }
+    ],
+    phases: [
+      ['kw-hero', 'The broadcast'], ['kw-score', 'Moves 1–8 · the game score'],
+      ['kw-pieces', 'The pieces'], ['kw-cross', 'The crosstable'], ['kw-clock', 'Your move']
+    ]
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const html = document.documentElement;
+  const qs = new URLSearchParams(location.search);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || qs.get('motion') === 'reduce';
+  const touch = matchMedia('(pointer: coarse)').matches;
+
+  /* ---------- lite rendering: touch devices and software-only WebGL ---------- */
+  function softwareGL() {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      if (!gl) return true;
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+      return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(r));
+    } catch (e) { return false; }
+  }
+  const stage = qs.get('stage');
+  const lite = stage === 'lite' || (stage !== 'full' && (touch || softwareGL()));
+  html.classList.toggle('is-lite', lite);
+  html.classList.toggle('is-touch', touch);
+  if (reduce) html.classList.add('kw-still');
+
+  /* ---------- one rAF for everything that eases ---------- */
+  const subs = new Set();
+  let raf = 0;
+  const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  function tick(t) {
+    raf = 0;
+    let more = false;
+    subs.forEach(f => { if (f(t)) more = true; });
+    if (more) wake();
+  }
+
+  /* ---------- boards ---------- */
+  const FILES = 'abcdefgh';
+  const pieceSvg = sym => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kw-p-${sym}"/></svg>`;
+  function buildBoard(board) {
+    const frame = board.parentElement;
+    $('.kw-ranks', frame).innerHTML = [8, 7, 6, 5, 4, 3, 2, 1].map(r => `<span>${r}</span>`).join('');
+    $('.kw-files', frame).innerHTML = FILES.split('').map(f => `<span>${f}</span>`).join('');
+    let out = '';
+    for (let r = 8; r >= 1; r--) {
+      for (let f = 0; f < 8; f++) {
+        out += `<div class="kw-sq${(f + r) % 2 === 1 ? ' is-dark' : ''}" data-sq="${FILES[f]}${r}"></div>`;
+      }
+    }
+    board.innerHTML = out;
+    D.pieces.forEach(p => {
+      if (!p.sq) return;
+      const sq = $(`[data-sq="${p.sq}"]`, board);
+      sq.insertAdjacentHTML('beforeend', `<span class="kw-piece" data-piece="${p.id}">${pieceSvg(p.sym)}</span>`);
+    });
+  }
+  const heroBoard = $('#kw-hero-board');
+  const piecesBoard = $('#kw-pieces-board');
+  buildBoard(heroBoard);
+  buildBoard(piecesBoard);
+  $('[data-sq="e7"]', heroBoard).insertAdjacentHTML('beforeend', '<span class="kw-holds" id="kw-holds">HOLDS</span>');
+
+  /* ---------- hero: gust field ---------- */
+  const hero = $('#kw-hero');
+  const gsvg = $('#kw-gust');
+  const gg = $('#kw-gust-lines');
+  const holds = $('#kw-holds');
+  const N = lite ? 15 : 26;
+  const paths = [];
+  for (let i = 0; i < N; i++) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const k = (i * 7919) % 13 / 12;           // deterministic variety
+    p.setAttribute('stroke-width', (0.8 + k * 1.8).toFixed(2));
+    p.setAttribute('opacity', (0.22 + (1 - k) * 0.5).toFixed(2));
+    if (i % 5 === 2) p.setAttribute('stroke-dasharray', '2 7');
+    gg.appendChild(p);
+    paths.push(p);
+  }
+  let W = 0, H = 0, pawnC = { x: 0, y: 0, s: 60 };
+  const wob = [];
+  const G = { x: -999, y: 0, s: 0, tx: -999, ty: 0, ts: 0, last: 0, sweep: 0 };
+
+  function layoutHero() {
+    const r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    gsvg.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);
+    const c = el => { const b = el.parentElement.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2, s: b.width }; };
+    pawnC = c($('[data-piece="hover-9"]', heroBoard));
+    wob.length = 0;
+    ['kestrel-s', 'kestrel-l'].forEach(id => {
+      const el = $(`[data-piece="${id}"]`, heroBoard);
+      wob.push(Object.assign(c(el), { el, ox: 0, oy: 0, vx: 0, vy: 0, wx: 0, wy: 0 }));
+    });
+    draw();
+  }
+
+  function draw() {
+    const step = W > 900 ? 24 : 16;
+    const sg = Math.max(150, W * 0.12);
+    for (let i = 0; i < N; i++) {
+      const base = H * (0.03 + 0.95 * (i + 0.5) / N);
+      const dyp = base - pawnC.y;
+      const pv = Math.sign(dyp || 1) * pawnC.s * 0.85 * Math.exp(-(dyp * dyp) / (2 * Math.pow(pawnC.s * 1.3, 2)));
+      const gdy = base - G.y;
+      const gv = G.s * gdy * 1.5 * Math.exp(-(gdy * gdy) / (2 * 135 * 135));
+      let d = '';
+      for (let x = -step; x <= W + step; x += step) {
+        let y = base + 13 * Math.sin(x / 260 + i * 0.9) + 6 * Math.sin(x / 95 + i * 2.1);
+        const px = x - pawnC.x;
+        y += pv * Math.exp(-(px * px) / (2 * Math.pow(pawnC.s * 1.2, 2)));
+        if (G.s > 0.001) { const gx = x - G.x; y += gv * Math.exp(-(gx * gx) / (2 * sg * sg)); }
+        d += (d ? 'L' : 'M') + x.toFixed(0) + ' ' + y.toFixed(1);
+      }
+      paths[i].setAttribute('d', d);
+    }
+  }
+
+  let holdsLit = false;
+  function gustTick(t) {
+    if (G.sweep) {
+      const p = (t - G.sweep) / 1700;
+      if (p >= 1) { G.sweep = 0; G.ts = 0; }
+      else { G.tx = G.x = -200 + (W + 400) * p; G.ty = G.y = H * 0.55; G.ts = 0.85; }
+    } else if (t - G.last > 130) G.ts = 0;
+    G.s += (G.ts - G.s) * (G.ts > G.s ? 0.22 : 0.07);
+    G.x += (G.tx - G.x) * 0.2;
+    G.y += (G.ty - G.y) * 0.2;
+    draw();
+    let moving = false;
+    wob.forEach(w => {
+      const dx = w.x - G.x, dy = w.y - G.y, dist = Math.hypot(dx, dy) + 1;
+      const infl = G.s * Math.exp(-(dist * dist) / (2 * 210 * 210));
+      const tx = infl * 16 * dx / dist, ty = infl * 10 * dy / dist;
+      w.vx = (w.vx + (tx - w.ox) * 0.22) * 0.72;
+      w.vy = (w.vy + (ty - w.oy) * 0.22) * 0.72;
+      w.ox += w.vx; w.oy += w.vy;
+      if (Math.abs(w.ox - w.wx) > 0.05 || Math.abs(w.oy - w.wy) > 0.05) {
+        w.wx = w.ox; w.wy = w.oy;
+        w.el.style.transform = `translate(${w.ox.toFixed(2)}px, ${w.oy.toFixed(2)}px) rotate(${(w.ox * 0.6).toFixed(2)}deg)`;
+      }
+      if (Math.abs(w.ox) > 0.05 || Math.abs(w.oy) > 0.05 || Math.abs(w.vx) > 0.02) moving = true;
+    });
+    const pd = Math.hypot(pawnC.x - G.x, pawnC.y - G.y);
+    const lit = G.s * Math.exp(-(pd * pd) / (2 * 230 * 230)) > 0.14;
+    if (lit !== holdsLit) { holdsLit = lit; holds.classList.toggle('is-lit', lit); }
+    const active = G.sweep || G.ts > 0 || G.s > 0.003 || moving;
+    if (!active) { G.s = 0; draw(); subs.delete(gustTick); }
+    return active;
+  }
+  function gustAt(e) {
+    if (reduce) return;
+    const r = hero.getBoundingClientRect();
+    G.tx = e.clientX - r.left; G.ty = e.clientY - r.top;
+    if (G.s < 0.01) { G.x = G.tx; G.y = G.ty; }
+    G.ts = 1; G.last = performance.now();
+    subs.add(gustTick); wake();
+  }
+  if (!touch) hero.addEventListener('pointermove', gustAt, { passive: true });
+  hero.addEventListener('pointerdown', gustAt, { passive: true });
+
+  /* ---------- game score ---------- */
+  const movesEl = $('#kw-moves');
+  movesEl.innerHTML = D.moves.map((m, i) => `
+    <li><button class="kw-move" type="button" data-i="${i}" tabindex="-1" aria-current="false">
+      <span class="kw-move-n">${i + 1}.</span>
+      <span class="kw-move-w">${m.w}</span>
+      <span class="kw-move-g" aria-label="annotation ${m.g}">${m.g}</span>
+      <span class="kw-move-b">${m.b}</span>
+    </button></li>`).join('');
+  const moveBtns = $$('.kw-move', movesEl);
+  let cur = -1;
+  function stamp(el) {
+    if (reduce) return;
+    el.classList.remove('kw-anim-stamp'); void el.offsetWidth; el.classList.add('kw-anim-stamp');
+  }
+  function selectMove(i, focus) {
+    i = Math.max(0, Math.min(D.moves.length - 1, i));
+    if (i === cur) { if (focus) moveBtns[i].focus(); return; }
+    cur = i;
+    const m = D.moves[i];
+    moveBtns.forEach((b, j) => { const on = j === i; b.setAttribute('aria-current', String(on)); b.tabIndex = on ? 0 : -1; });
+    if (focus) moveBtns[i].focus();
+    const g = $('#kw-annot-glyph');
+    g.textContent = m.g; stamp(g);
+    $('#kw-annot-count').textContent = `${i + 1} / ${D.moves.length}`;
+    $('#kw-annot-move').textContent = `${i + 1}. ${m.w}`;
+    $('#kw-annot-reply').textContent = `Black replies ${m.b}`;
+    $('#kw-annot-text').textContent = m.c;
+    $('[data-nav="first"]').disabled = $('[data-nav="prev"]').disabled = i === 0;
+    $('[data-nav="last"]').disabled = $('[data-nav="next"]').disabled = i === D.moves.length - 1;
+  }
+  movesEl.addEventListener('click', e => { const b = e.target.closest('.kw-move'); if (b) selectMove(+b.dataset.i, true); });
+  movesEl.addEventListener('keydown', e => {
+    const map = { ArrowDown: cur + 1, ArrowRight: cur + 1, ArrowUp: cur - 1, ArrowLeft: cur - 1, Home: 0, End: D.moves.length - 1 };
+    if (e.key in map) { e.preventDefault(); selectMove(map[e.key], true); }
+  });
+  $('.kw-annot-nav').addEventListener('click', e => {
+    const n = e.target.closest('[data-nav]'); if (!n) return;
+    const to = { first: 0, prev: cur - 1, next: cur + 1, last: D.moves.length - 1 }[n.dataset.nav];
+    selectMove(to, false);
+  });
+  selectMove(Math.max(0, (+qs.get('move') || 3) - 1), false);
+
+  /* ---------- pieces ---------- */
+  const tabsEl = $('#kw-tabs');
+  tabsEl.innerHTML = D.pieces.map(p => `
+    <button class="kw-tabbtn" type="button" role="tab" id="kw-tab-${p.id}" data-id="${p.id}" aria-selected="false" aria-controls="kw-profile" tabindex="-1">
+      <span class="kw-tab-ico">${pieceSvg(p.sym)}</span>
+      <span class="kw-tab-name">${p.name}</span>
+      <span class="kw-tab-role">${p.role} · ${p.roleLine}</span>
+    </button>`).join('');
+  const tabBtns = $$('.kw-tabbtn', tabsEl);
+  const sqAt = (f, r) => (f >= 0 && f < 8 && r >= 1 && r <= 8) ? $(`[data-sq="${FILES[f]}${r}"]`, piecesBoard) : null;
+  const fr = s => [FILES.indexOf(s[0]), +s[1]];
+  const arrowSvg = (a, m = 1) => `<svg class="kw-arrow" viewBox="-50 -50 100 100" style="transform:rotate(${a.toFixed(1)}deg) scale(${m.toFixed(2)})"><path class="kw-arrow-shadow" d="M-30 0 H26 M12 -14 L28 0 L12 14"/><path d="M-30 0 H26 M12 -14 L28 0 L12 14"/></svg>`;
+  function legal(p) {
+    const marks = [];
+    const [f, r] = fr(p.sq);
+    if (p.sym === 'knight') [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]].forEach(([a, b]) => marks.push([sqAt(f + a, r + b), 'dot']));
+    if (p.sym === 'rook') { for (let k = 1; k <= 8; k++) { if (k !== r) marks.push([sqAt(f, k), 'dot']); } for (let k = 0; k < 8; k++) { if (k !== f) marks.push([sqAt(k, r), 'dot']); } }
+    if (p.sym === 'pawn') { marks.push([sqAt(f, r), 'ring']); marks.push([sqAt(f, r + 1), 'pend']); }
+    return marks.filter(m => m[0] && !(m[1] === 'dot' && $('.kw-piece', m[0])));
+  }
+  function selectPiece(id, focus) {
+    const p = D.pieces.find(x => x.id === id) || D.pieces[0];
+    tabBtns.forEach(b => { const on = b.dataset.id === p.id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    $('#kw-profile').setAttribute('aria-labelledby', `kw-tab-${p.id}`);
+    $$('.kw-mark', piecesBoard).forEach(m => m.remove());
+    piecesBoard.classList.toggle('is-engine', p.sym === 'engine');
+    if (p.sym === 'engine') {
+      $$('.kw-sq', piecesBoard).forEach(sq => {
+        const [f, r] = fr(sq.dataset.sq);
+        let a = -6 + 34 * Math.sin(f * 0.62 + r * 0.48) + 18 * Math.cos(r * 0.85 - f * 0.55);
+        const dx = f - 4, dy = r - 7, d2 = dx * dx + dy * dy;   // the field parts around the pawn on e7
+        if (d2 > 0 && d2 < 6) a += (dy >= 0 ? -1 : 1) * 38 * Math.exp(-d2 / 3);
+        const mag = 0.62 + 0.38 * Math.abs(Math.sin(f * 0.9 + r * 1.3));
+        sq.insertAdjacentHTML('beforeend', `<span class="kw-mark">${arrowSvg(a, mag)}</span>`);
+      });
+    } else {
+      legal(p).forEach(([sq, kind]) => {
+        const inner = kind === 'dot' ? '<span class="kw-dot"></span>' : kind === 'ring' ? '<span class="kw-ring"></span>' : '<span class="kw-pend">=?</span>';
+        sq.insertAdjacentHTML('beforeend', `<span class="kw-mark">${inner}</span>`);
+      });
+    }
+    const prof = $('#kw-profile');
+    prof.classList.toggle('is-wind', p.sym === 'engine');
+    prof.innerHTML = `
+      <span class="kw-stamp" aria-label="annotation ${p.glyph}">${p.glyph}</span>
+      <p class="kw-prof-kick">${p.role}${p.sq ? ' · ' + p.sq : ''}</p>
+      <h3 class="kw-prof-name">${p.name}</h3>
+      <p class="kw-prof-line">${p.line}</p>
+      <dl class="kw-prof-facts">${p.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    stamp($('.kw-stamp', prof));
+  }
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('.kw-tabbtn'); if (b) selectPiece(b.dataset.id, true); });
+  tabsEl.addEventListener('keydown', e => {
+    const i = tabBtns.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    const n = tabBtns.length;
+    const map = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 };
+    if (e.key in map) { e.preventDefault(); selectPiece(tabBtns[(map[e.key] + n) % n].dataset.id, true); }
+  });
+  selectPiece(qs.get('pick') || 'kestrel-s', false);
+
+  /* ---------- crosstable ---------- */
+  $('#kw-cross-body').innerHTML = D.cross.map(([e, s, v, u], i) => `
+    <tr class="kw-tr"><td class="kw-td-n">${i + 1}</td><td class="kw-td-e">${e}<small>${s}</small></td><td class="kw-td-r">${v}${u ? `<span>${u}</span>` : ''}</td></tr>`).join('') + `
+    <tr class="kw-tr kw-tr--wind"><td class="kw-td-n">—</td><td class="kw-td-e">The wind<small>Black</small></td><td class="kw-td-r">Unrated · no pieces · never resigns</td></tr>`;
+
+  /* ---------- clock contact ---------- */
+  const offersEl = $('#kw-offers');
+  offersEl.insertAdjacentHTML('beforeend', D.offers.map((o, i) => `
+    <label class="kw-offer"><input type="radio" name="kw-offer" value="${o.id}"${i === 0 ? ' checked' : ''}>
+      <span class="kw-offer-face"><span class="kw-offer-g" aria-hidden="true">${o.g}</span><span class="kw-offer-t">${o.t}</span><span class="kw-offer-d">${o.d}</span></span>
+    </label>`).join(''));
+  const offer = () => D.offers.find(o => o.id === ($('input[name="kw-offer"]:checked', offersEl) || {}).value) || D.offers[0];
+  const mailto = () => `mailto:${D.email}?subject=${encodeURIComponent(offer().subject)}`;
+  function compose() {
+    $('#kw-compose').innerHTML = `TO <b>${D.email}</b><br>RE <b>${offer().subject}</b><br>Or just write: <a href="${mailto()}">${D.email}</a>`;
+  }
+  offersEl.addEventListener('change', compose);
+  compose();
+  const plunger = $('#kw-plunger');
+  plunger.addEventListener('click', () => {
+    plunger.classList.add('is-down');
+    $('#kw-you-state').textContent = 'Stopped · your move is in';
+    stopClock(true);
+    setTimeout(() => { location.href = mailto(); }, reduce ? 0 : 160);
+    setTimeout(() => plunger.classList.remove('is-down'), 900);
+  });
+  let secs = 0, timer = 0, clockVisible = false, sent = false;
+  const youTime = $('#kw-you-time');
+  function startClock() {
+    if (timer || sent || document.hidden || !clockVisible) return;
+    timer = setInterval(() => { secs++; youTime.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; }, 1000);
+  }
+  function stopClock(done) { clearInterval(timer); timer = 0; if (done) sent = true; }
+  document.addEventListener('visibilitychange', () => document.hidden ? stopClock() : startClock());
+
+  /* ---------- on-screen observer: finite animations replay, clock runs only in view ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.target.id === 'kw-device') { clockVisible = e.isIntersecting; clockVisible ? startClock() : stopClock(); return; }
+    e.target.classList.toggle('is-onscreen', e.isIntersecting);
+  }), { threshold: 0.15 });
+  $$('[data-os]').forEach(el => io.observe(el));
+  io.observe($('#kw-device'));
+
+  /* ---------- scroll: eval bar + phase (one rAF, writes only on change) ---------- */
+  const fill = $('#kw-eval-fill'), glyphEl = $('#kw-eval-glyph'), phaseEl = $('#kw-phase');
+  let secTops = [], lastShare = -1, lastGlyph = '', lastPhase = '';
+  function measure() { secTops = D.phases.map(([id, label]) => [document.getElementById(id).offsetTop, label]); }
+  function scrollTick() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const share = 0.5 + 0.47 * p;
+    if (Math.abs(share - lastShare) > 0.0005) {
+      lastShare = share;
+      fill.style.transform = `scaleY(${share.toFixed(4)})`;
+      glyphEl.style.transform = `translateY(${(-Math.min(share * innerHeight - 12, innerHeight - 92)).toFixed(1)}px)`;
+    }
+    const g = p < 0.15 ? '=' : p < 0.45 ? '⩲' : p < 0.8 ? '±' : '+−';
+    if (g !== lastGlyph) { lastGlyph = g; glyphEl.textContent = g; }
+    const y = scrollY + innerHeight * 0.4;
+    let label = secTops[0][1];
+    secTops.forEach(([top, l]) => { if (top <= y) label = l; });
+    if (label !== lastPhase) { lastPhase = label; phaseEl.innerHTML = `<span class="kw-hud-pre">ON THE BOARD · </span><b>${label}</b>`; }
+    return false;
+  }
+  subs.add(scrollTick);
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => { measure(); layoutHero(); wake(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { layoutHero(); measure(); }).observe(hero);
+
+  measure();
+  layoutHero();
+  const shot = qs.get('shot');
+  const target = shot ? document.getElementById('kw-' + shot) : (location.hash ? document.getElementById(location.hash.slice(1)) : null);
+  if (target) { target.scrollIntoView({ block: 'start' }); }
+  wake();
+  if (!reduce && !target) { G.sweep = performance.now(); subs.add(gustTick); wake(); }
+})();
+</script>
+</body>
+</html>

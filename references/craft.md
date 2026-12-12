@@ -20,6 +20,12 @@ trust a desktop screenshot as proof.
   the visible "banner glitch". Each section carries its own ink, set once; only fixed layers
   update when the active section changes.
 
+## CSS resets
+- Write root resets at zero specificity: `:where(.xx-root) a { color: inherit; }`, not
+  `.xx-root a { … }`. The second form (0,1,1) beats a single component class (0,1,0), so a
+  button's own colour silently loses and you get pale text on a bright plate. Two of three
+  test builds shipped that bug before review.
+
 ## Motion and the idle page
 - An idle page should draw nothing. Decorative loops (shimmer, bob, wobble, glints) are
   finite and replay when the element comes on screen: a shared IntersectionObserver toggles
